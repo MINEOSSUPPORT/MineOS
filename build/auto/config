@@ -4,9 +4,14 @@
 
 set -e
 
-# Optional: lokales Debian-ISO als Apt-Quelle (von build.sh gesetzt)
+# Optional: lokales Debian-ISO als Apt-Quelle (von build.sh gesetzt).
+# Die DVD-1 enthält nur main/contrib/non-free-firmware und keine Release.gpg.
+ARCHIVE_AREAS="main contrib non-free non-free-firmware"
+APT_SECURE=""
 MIRROR_OPTS=""
 if [ -n "${MINEOS_LOCAL_MIRROR:-}" ]; then
+    ARCHIVE_AREAS="main contrib non-free-firmware"
+    APT_SECURE="--apt-secure false"
     MIRROR_OPTS="--mirror-bootstrap ${MINEOS_LOCAL_MIRROR} --mirror-chroot ${MINEOS_LOCAL_MIRROR} --mirror-binary ${MINEOS_LOCAL_MIRROR}"
 fi
 
@@ -15,7 +20,8 @@ fi
 # shellcheck disable=SC2086
 lb config noauto \
     --architectures amd64 \
-    --archive-areas "main contrib non-free non-free-firmware" \
+    --archive-areas "$ARCHIVE_AREAS" \
+    ${APT_SECURE} \
     --binary-images iso-hybrid \
     --bootloader grub \
     --checksums sha256 \

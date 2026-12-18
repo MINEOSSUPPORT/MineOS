@@ -10,6 +10,13 @@ build/*.iso
 build/*.iso.sha256
 build/*.iso.zsync
 build/*.packages
+build/local/
+build/.build/
+release-parts/
+RELEASE_NOTES_generated.md
+
+# GNOME/Temp-Dateien
+.goutputstream-*
 
 # ISO-Quellen (groß, nicht versionieren)
 iso/

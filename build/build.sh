@@ -8,6 +8,7 @@ ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 LOCAL_ISO=""
 CLEAN_ONLY=0
 OFFLINE=0
+WORK_DIR=""
 
 usage() {
     cat <<'EOF'
@@ -16,6 +17,7 @@ MineOS Build-Script
 Usage: ./build.sh [Optionen]
 
   --local-iso DATEI   lokales Debian-ISO als Apt-Quelle mounten
+  --work-dir ORDNER   live-build im nativen Verzeichnis ausführen (WSL: /root/mineos-build)
   --offline           keine Downloads (OneClient muss schon in config/packages.chroot liegen)
   --clean             nur live-build-Arbeitsverzeichnisse aufräumen
   -h, --help          Hilfe
@@ -27,6 +29,9 @@ while [ "$#" -gt 0 ]; do
         --local-iso)
             [ "$#" -ge 2 ] || { echo "--local-iso braucht einen Pfad" >&2; exit 1; }
             LOCAL_ISO="$2"; shift 2 ;;
+        --work-dir)
+            [ "$#" -ge 2 ] || { echo "--work-dir braucht einen Pfad" >&2; exit 1; }
+            WORK_DIR="$2"; shift 2 ;;
         --offline) OFFLINE=1; shift ;;
         --clean) CLEAN_ONLY=1; shift ;;
         -h|--help) usage; exit 0 ;;
@@ -49,6 +54,24 @@ fi
 
 command -v lb >/dev/null || { echo "live-build fehlt: sudo apt install live-build" >&2; exit 1; }
 
+# Unter WSL liegt das Projekt auf /mnt/c (drvfs). Dort funktioniert chroot nicht
+# zuverlässig. Mit --work-dir wird stattdessen im nativen WSL-FS gebaut.
+BUILD_DIR="$SCRIPT_DIR"
+if [ -n "$WORK_DIR" ]; then
+    BUILD_DIR="$WORK_DIR"
+    mkdir -p "$BUILD_DIR/config/includes.chroot" "$BUILD_DIR/config/packages.chroot"
+    cp -a "$SCRIPT_DIR/auto" "$BUILD_DIR/" 2>/dev/null || true
+    cp -a "$SCRIPT_DIR/includes" "$BUILD_DIR/" 2>/dev/null || true
+    for d in "$SCRIPT_DIR"/config/*; do
+        [ -e "$d" ] || continue
+        case "$(basename "$d")" in
+            includes.chroot|packages.chroot|binary|chroot|cache|staged-manifest.txt) continue ;;
+        esac
+        cp -a "$d" "$BUILD_DIR/config/" 2>/dev/null || true
+    done
+    echo "[mineos] Arbeitsverzeichnis: $BUILD_DIR"
+fi
+
 echo "=== MineOS Build ==="
 "$ROOT/scripts/validate.sh"
 
@@ -63,15 +86,17 @@ MOUNTED=0
 if [ -n "$LOCAL_ISO" ]; then
     [ -f "$LOCAL_ISO" ] || { echo "ISO nicht gefunden: $LOCAL_ISO" >&2; exit 1; }
     mkdir -p /mnt/mineos-debian
-    mount -o loop,ro "$LOCAL_ISO" /mnt/mineos-debian
-    MOUNTED=1
+    if ! mountpoint -q /mnt/mineos-debian; then
+        mount -o loop,ro "$LOCAL_ISO" /mnt/mineos-debian
+        MOUNTED=1
+    fi
     export MINEOS_LOCAL_MIRROR="file:///mnt/mineos-debian"
-    cat > "$SCRIPT_DIR/config/archives/mineos-local.list.chroot" <<'EOF'
-deb [trusted=yes] file:///mnt/mineos-debian trixie main contrib non-free non-free-firmware
+    cat > "$BUILD_DIR/config/archives/mineos-local.list.chroot" <<'EOF'
+deb [trusted=yes] file:///mnt/mineos-debian trixie main contrib non-free-firmware
 EOF
     echo "[mineos] Lokales Debian-ISO gemountet: $LOCAL_ISO"
 else
-    rm -f "$SCRIPT_DIR/config/archives/mineos-local.list.chroot"
+    rm -f "$BUILD_DIR/config/archives/mineos-local.list.chroot"
 fi
 
 cleanup() {
@@ -81,10 +106,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
-"$SCRIPT_DIR/stage-includes.sh"
-MINEOS_OFFLINE="$OFFLINE" "$SCRIPT_DIR/fetch-oneclient.sh"
+MINEOS_ROOT="$ROOT" MINEOS_BUILD_DIR="$BUILD_DIR" "$SCRIPT_DIR/stage-includes.sh"
 
-cd "$SCRIPT_DIR"
+# Vorhandenes OneClient-.deb übernehmen, damit der Offline-Modus im Arbeitsverzeichnis funktioniert.
+mkdir -p "$BUILD_DIR/config/packages.chroot"
+cp -a "$SCRIPT_DIR"/config/packages.chroot/*.deb "$BUILD_DIR/config/packages.chroot/" 2>/dev/null || true
+MINEOS_OFFLINE="$OFFLINE" "$SCRIPT_DIR/fetch-oneclient.sh" "$BUILD_DIR/config/packages.chroot"
+
+cd "$BUILD_DIR"
 lb clean
 ./auto/config
 lb build
@@ -94,6 +123,10 @@ ISOS=(./*.iso)
 [ "${#ISOS[@]}" -gt 0 ] || { echo "[mineos] Kein ISO erzeugt!" >&2; exit 1; }
 for iso in "${ISOS[@]}"; do
     sha256sum "$iso" > "$iso.sha256"
+    if [ "$BUILD_DIR" != "$SCRIPT_DIR" ]; then
+        install -m0644 "$iso" "$SCRIPT_DIR/$(basename "$iso")"
+        install -m0644 "$iso.sha256" "$SCRIPT_DIR/$(basename "$iso.sha256")"
+    fi
 done
 echo "=== Fertig ==="
 printf '%s\n' "${ISOS[@]}"

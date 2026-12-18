@@ -4,8 +4,12 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-DEST="$SCRIPT_DIR/config/includes.chroot"
+# MINEOS_ROOT zeigt auf die Quelle, MINEOS_BUILD_DIR auf das live-build-Verzeichnis.
+# So kann unter WSL in ein natives Verzeichnis (außerhalb /mnt/c) gestaget werden.
+ROOT="${MINEOS_ROOT:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+BUILD_DIR="${MINEOS_BUILD_DIR:-$SCRIPT_DIR}"
+DEST="$BUILD_DIR/config/includes.chroot"
+MANIFEST="$BUILD_DIR/staged-manifest.txt"
 
 echo "[mineos] Staging nach $DEST"
 
@@ -106,5 +110,5 @@ find "$DEST" -type f \( \
 
 find "$DEST" -type f -name 'mineos-*' -exec chmod 0755 {} + 2>/dev/null || true
 
-find "$DEST" -type f | sed "s|^$DEST/||" | sort > "$SCRIPT_DIR/staged-manifest.txt"
-echo "[mineos] Staging fertig: $(wc -l < "$SCRIPT_DIR/staged-manifest.txt") Dateien."
+find "$DEST" -type f | sed "s|^$DEST/||" | sort > "$MANIFEST"
+echo "[mineos] Staging fertig: $(wc -l < "$MANIFEST") Dateien."

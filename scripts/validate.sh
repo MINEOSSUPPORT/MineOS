@@ -102,9 +102,13 @@ fi
 
 echo ""
 echo "--- 6. Inhalte / Querverweise ---"
-if grep -RIl --exclude-dir=.git --exclude='*.iso' -E 'TODO|PLACEHOLDER|coming soon|Lorem ipsum' \
+EXCLUDES=(--exclude-dir=.git --exclude-dir=chroot --exclude-dir=binary
+          --exclude-dir=cache --exclude-dir=includes.chroot --exclude-dir=packages.chroot
+          --exclude-dir=release-parts --exclude='*.iso' --exclude='*.deb')
+
+if grep -RIl "${EXCLUDES[@]}" -E 'TODO|PLACEHOLDER|coming soon|Lorem ipsum' \
         "$ROOT/branding" "$ROOT/desktop" "$ROOT/apps" "$ROOT/build" "$ROOT/docs" >/dev/null 2>&1; then
-    grep -RIn --exclude-dir=.git --exclude='*.iso' -E 'TODO|PLACEHOLDER|coming soon|Lorem ipsum' \
+    grep -RIn "${EXCLUDES[@]}" -E 'TODO|PLACEHOLDER|coming soon|Lorem ipsum' \
         "$ROOT/branding" "$ROOT/desktop" "$ROOT/apps" "$ROOT/build" "$ROOT/docs" | head -10
     err "Platzhalter gefunden"
 else
