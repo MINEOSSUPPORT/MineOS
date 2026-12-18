@@ -3,7 +3,7 @@
 # Enable with: GRUB_THEME="/usr/share/grub/themes/mineos/theme.txt" in /etc/default/grub
 # Render background.svg -> background.png first (see ../render-assets.sh).
 
-title-text: "MineOS 0.1 \"Grass Block\""
+title-text: "MineOS 1.0 \"Grass Block\""
 title-font: "DejaVu Sans Bold 24"
 title-color: "#E8F0E6"
 message-font: "DejaVu Sans 14"

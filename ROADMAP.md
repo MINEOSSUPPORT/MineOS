@@ -1,28 +1,27 @@
 # MineOS Roadmap
 
-## v0.1.0 „Grass Block" – *aktuell (Feedback-Runde 1)*
+## v1.0.0 „Grass Block" – *Release (aktuell)*
 - [x] Grass-Block-Branding (Logo, Icon, Wordmark, Wallpapers)
 - [x] KDE-Dark-Rice inkl. SDDM- und Plymouth-Theme
 - [x] i3-Rice mit Rofi/Polybar + Sway/Waybar-Variante
 - [x] Eigenes Welcome-Window mit Erstlauf-Logik
 - [x] GRUB- und Limine-Theme
 - [x] OneClient + Prism Launcher + Java gebündelt
-- [x] live-build-Basis + Preseed
+- [x] live-build-Basis + Preseed-Installer
 - [x] Browser-Vorschau + Validierung
-- [ ] **Du testest → Feedback**
+- [x] ISO-Build + GitHub-Release + SHA256
 
-## v0.2 – nach Feedback
+## v1.1 – nach deinem Feedback
 - [ ] Anpassungen aus Feedback-Runde 1 (Farben, Keybindings, Panel, Boot)
-- [ ] Erstes echtes ISO-Bake und Boot-Test (QEMU/VirtualBox)
 - [ ] Calamares-Installer mit MineOS-Branding statt Preseed-only
-- [ ] Automatischer Limine-Umschalter im Welcome-App
+- [ ] Automatischer Limine-Umschalter in der Welcome-App
 - [ ] `mineos-updater`-Tool
+- [ ] DE-/EN-Locale und Tastaturwahl im Installer
 
-## v1.0 – „Release"
-- [ ] Signierte ISO + SHA256 + Checksum-Datei
-- [ ] DE-/EN-Locale, Tastaturwahl im Installer
+## v2.0 – geplant
+- [ ] Signiertes ISO + offizielle Checksums
 - [ ] Dokumentierte Upgrade-Pfade
-- [ ] GitHub-Releases + Issue-Templates
+- [ ] Issue-/PR-Templates und Contributions-Guide
 
 ---
 

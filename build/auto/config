@@ -1,5 +1,5 @@
 #!/bin/sh
-# live-build Konfiguration für MineOS 0.1 „Grass Block"
+# live-build Konfiguration für MineOS 1.0 „Grass Block"
 # Aufruf: ./auto/config  (von build.sh erledigt)
 
 set -e
@@ -24,7 +24,7 @@ lb config noauto \
     --iso-application "MineOS" \
     --iso-preparer "MineOS Build Script" \
     --iso-publisher "MineOS" \
-    --iso-volume "MineOS 0.1 Grass Block" \
+    --iso-volume "MineOS 1.0 Grass Block" \
     --memtest none \
     --package-lists "mineos-common mineos-kde mineos-i3 mineos-gaming" \
     --source false \

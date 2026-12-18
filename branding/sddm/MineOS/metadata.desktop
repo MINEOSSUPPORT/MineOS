@@ -2,5 +2,5 @@
 Type=Service
 ServiceTypes=QmlTheme
 Name=MineOS
-Comment=Dark Grass-Block SDDM theme for MineOS 0.1
+Comment=Dark Grass-Block SDDM theme for MineOS 1.0
 X-Qt-Contexts=true

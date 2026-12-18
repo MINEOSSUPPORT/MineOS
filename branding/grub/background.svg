@@ -117,7 +117,7 @@
   <!-- Title branding (also baked into background for bootloaders that show it plainly) -->
   <g font-family="'Segoe UI', 'DejaVu Sans', 'Ubuntu', 'Noto Sans', Arial, sans-serif">
     <text x="220" y="170" font-size="64" font-weight="800" fill="#E8F0E6">Mine<tspan fill="#7CB342">OS</tspan></text>
-    <text x="222" y="200" font-size="20" font-weight="500" fill="#A5D66A" letter-spacing="1">0.1 "Grass Block" &#x2014; Baue dein Desktop. Block f&#xFC;r Block.</text>
+    <text x="222" y="200" font-size="20" font-weight="500" fill="#A5D66A" letter-spacing="1">1.0 "Grass Block" &#x2014; Baue dein Desktop. Block f&#xFC;r Block.</text>
   </g>
 
   <!-- Footer hint -->

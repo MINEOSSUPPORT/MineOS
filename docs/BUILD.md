@@ -22,7 +22,7 @@ Das Skript:
 2. staged alle Dateien nach `config/includes.chroot`,
 3. lädt OneClient `.deb` nach `config/packages.chroot`,
 4. ruft `lb clean && lb config && lb build`,
-5. schreibt `build/mineos-0.1.0-grassblock-amd64.iso` plus `.sha256`.
+5. schreibt `build/mineos-1.0.0-grassblock-amd64.iso` plus `.sha256`.
 
 ## Build mit lokalem Debian-ISO
 

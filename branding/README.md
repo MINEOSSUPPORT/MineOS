@@ -1,6 +1,6 @@
 # MineOS Branding Assets
 
-All branding for **MineOS 0.1 "Grass Block"** — a Debian-based Linux distro.
+All branding for **MineOS 1.0 "Grass Block"** — a Debian-based Linux distro.
 Tagline: *Baue dein Desktop. Block für Block.*
 
 > Recycled/composed from scratch — keine fremden Assets. All SVGs, QML, theme files

@@ -4,7 +4,7 @@
 
 MineOS ist ein Debian-basiertes Linux-Distro-Konzept mit fertigem Grass-Block-Branding, einem dunklen KDE-Rice, einem i3-/Sway-Rice, einem eigenen Willkommens-Fenster und durchgestyltem Bootloader (GRUB **und** Limine). Dieses Repository ist die **einzige Quelle** für alle Rices – Build-Skripte stagen die Dateien automatisch in das ISO.
 
-**Version:** 0.1.0 „Grass Block" (siehe `VERSION`)  
+**Version:** 1.0.0 „Grass Block" (siehe `VERSION`)  
 **Basis:** Debian 13 „trixie", amd64  
 **Status:** Erster fertiger Entwurf – bereit zum Testen und Feedback.
 

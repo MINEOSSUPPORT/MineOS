@@ -5,7 +5,7 @@ Kopiere das untenstehende Template in eine Issue oder schick es direkt zurück. 
 ```markdown
 ## Setup
 - Getestet als: ISO / QEMU / VirtualBox / echtes Gerät
-- Version: 0.1.0-grassblock
+- Version: 1.0.0-grassblock
 - Session: KDE / i3 / sway
 - Auflösung: 1920x1080 / ...
 

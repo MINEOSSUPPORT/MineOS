@@ -1,6 +1,6 @@
 # MineOS SDDM Theme
 
-A minimal, dark SDDM QML theme for MineOS 0.1 "Grass Block".
+A minimal, dark SDDM QML theme for MineOS 1.0 "Grass Block".
 
 ## Files
 

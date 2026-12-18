@@ -1,6 +1,6 @@
 # MineOS GRUB2 Theme
 
-Dark, Grass-Block-themed GRUB2 boot menu for MineOS 0.1 "Grass Block".
+Dark, Grass-Block-themed GRUB2 boot menu for MineOS 1.0 "Grass Block".
 
 ## Files
 
