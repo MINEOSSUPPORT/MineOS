@@ -9,13 +9,28 @@ set -e
 # live-build merkt sich Mirror-Werte in config/common. Deshalb IMMER explizit setzen,
 # sonst bleibt ein alter --local-iso-Mirror kleben.
 MINEOS_MIRROR="${MINEOS_LOCAL_MIRROR:-http://deb.debian.org/debian}"
+MINEOS_SECURITY="${MINEOS_LOCAL_MIRROR:-http://security.debian.org/debian-security}"
 ARCHIVE_AREAS="main contrib non-free non-free-firmware"
 APT_SECURE=""
 if [ -n "${MINEOS_LOCAL_MIRROR:-}" ]; then
     ARCHIVE_AREAS="main contrib"
     APT_SECURE="--apt-secure false"
 fi
-MIRROR_OPTS="--mirror-bootstrap ${MINEOS_MIRROR} --mirror-chroot ${MINEOS_MIRROR} --mirror-binary ${MINEOS_MIRROR} --mirror-debian-installer ${MINEOS_MIRROR}"
+# debootstrap liest LB_PARENT_MIRROR_BOOTSTRAP, nicht LB_MIRROR_BOOTSTRAP.
+# Daher beide Reihen explizit setzen (alte generierte config/bootstrap darf nicht kleben).
+MIRROR_OPTS="\
+    --parent-mirror-bootstrap ${MINEOS_MIRROR} \
+    --parent-mirror-chroot ${MINEOS_MIRROR} \
+    --parent-mirror-binary ${MINEOS_MIRROR} \
+    --parent-mirror-debian-installer ${MINEOS_MIRROR} \
+    --parent-mirror-chroot-security ${MINEOS_SECURITY} \
+    --parent-mirror-binary-security ${MINEOS_SECURITY} \
+    --mirror-bootstrap ${MINEOS_MIRROR} \
+    --mirror-chroot ${MINEOS_MIRROR} \
+    --mirror-binary ${MINEOS_MIRROR} \
+    --mirror-debian-installer ${MINEOS_MIRROR} \
+    --mirror-chroot-security ${MINEOS_SECURITY} \
+    --mirror-binary-security ${MINEOS_SECURITY}"
 
 # Hinweis: config/package-lists/*.list.chroot werden von live-build automatisch
 # eingelesen; es gibt hier keine --package-lists-Option. Bootloader heißt "grub".
@@ -27,6 +42,7 @@ lb config noauto \
     --binary-images iso-hybrid \
     --bootloader grub \
     --checksums sha256 \
+    --mode debian \
     --debian-installer live \
     --debian-installer-distribution trixie \
     --distribution trixie \

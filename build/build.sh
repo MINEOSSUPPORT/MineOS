@@ -64,8 +64,11 @@ if [ -n "$WORK_DIR" ]; then
     cp -a "$SCRIPT_DIR/includes" "$BUILD_DIR/" 2>/dev/null || true
     for d in "$SCRIPT_DIR"/config/*; do
         [ -e "$d" ] || continue
+        # Generierte live-build-Dateien NICHT übernehmen – sie enthalten ggf. alte
+        # Mirror-Werte (z. B. file:///mnt/mineos-debian) und werden von auto/config neu erzeugt.
         case "$(basename "$d")" in
-            includes.chroot|packages.chroot|binary|chroot|cache|staged-manifest.txt) continue ;;
+            includes.chroot|packages.chroot|binary|chroot|common|source|bootstrap|cache|staged-manifest.txt|mineos-local.list.chroot) continue ;;
+            binary_*|chroot_apt|includes|includes.binary*|packages|packages.binary) continue ;;
         esac
         cp -a "$d" "$BUILD_DIR/config/" 2>/dev/null || true
     done
