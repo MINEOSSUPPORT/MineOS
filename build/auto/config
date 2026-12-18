@@ -6,14 +6,16 @@ set -e
 
 # Optional: lokales Debian-ISO als Apt-Quelle (von build.sh gesetzt).
 # Die DVD-1 enthält nur main/contrib/non-free-firmware und keine Release.gpg.
+# live-build merkt sich Mirror-Werte in config/common. Deshalb IMMER explizit setzen,
+# sonst bleibt ein alter --local-iso-Mirror kleben.
+MINEOS_MIRROR="${MINEOS_LOCAL_MIRROR:-http://deb.debian.org/debian}"
 ARCHIVE_AREAS="main contrib non-free non-free-firmware"
 APT_SECURE=""
-MIRROR_OPTS=""
 if [ -n "${MINEOS_LOCAL_MIRROR:-}" ]; then
     ARCHIVE_AREAS="main contrib"
     APT_SECURE="--apt-secure false"
-    MIRROR_OPTS="--mirror-bootstrap ${MINEOS_LOCAL_MIRROR} --mirror-chroot ${MINEOS_LOCAL_MIRROR} --mirror-binary ${MINEOS_LOCAL_MIRROR}"
 fi
+MIRROR_OPTS="--mirror-bootstrap ${MINEOS_MIRROR} --mirror-chroot ${MINEOS_MIRROR} --mirror-binary ${MINEOS_MIRROR} --mirror-debian-installer ${MINEOS_MIRROR}"
 
 # Hinweis: config/package-lists/*.list.chroot werden von live-build automatisch
 # eingelesen; es gibt hier keine --package-lists-Option. Bootloader heißt "grub".
