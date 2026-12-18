@@ -7,15 +7,28 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="${1:-$SCRIPT_DIR/config/packages.chroot}"
 mkdir -p "$DEST"
 
+# live-build akzeptiert nur Dateien namens <paket>_<version>_<arch>.deb.
+# Das Release-Asset heißt OneClient_<version>_linux_x86_64.deb und wird hier umbenannt.
+normalize_name() {
+    local dir="$1" f version
+    for f in "$dir"/OneClient*.deb; do
+        [ -e "$f" ] || continue
+        version="$(dpkg-deb -f "$f" Version 2>/dev/null || true)"
+        [ -n "$version" ] || continue
+        mv -f "$f" "$dir/one-client_${version}_amd64.deb"
+    done
+}
+normalize_name "$DEST"
+
 if [ "${MINEOS_OFFLINE:-0}" = "1" ]; then
     echo "[mineos] Offline-Modus: OneClient wird übersprungen."
-    if ls "$DEST"/OneClient*.deb >/dev/null 2>&1; then
+    if ls "$DEST"/one-client_*.deb >/dev/null 2>&1; then
         echo "[mineos] Vorhandenes .deb wird verwendet."
     fi
     exit 0
 fi
 
-if ls "$DEST"/OneClient*.deb >/dev/null 2>&1 && [ -z "${ONECLIENT_VERSION:-}" ]; then
+if ls "$DEST"/one-client_*.deb >/dev/null 2>&1 && [ -z "${ONECLIENT_VERSION:-}" ]; then
     echo "[mineos] OneClient-.deb bereits vorhanden – Download übersprungen."
     exit 0
 fi
@@ -63,5 +76,6 @@ else
     sha256sum "$TMP/oneclient.deb" | awk '{print "[mineos] SHA256: " $1}'
 fi
 
-install -m0644 "$TMP/oneclient.deb" "$DEST/OneClient_linux_x86_64.deb"
+install -m0644 "$TMP/oneclient.deb" "$DEST/oneclient.deb"
+normalize_name "$DEST"
 echo "[mineos] OneClient bereit in $DEST"

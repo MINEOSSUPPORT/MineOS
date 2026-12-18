@@ -52,7 +52,7 @@ lb config noauto \
     --iso-volume "MineOS 1.0 Grass Block" \
     --memtest none \
     --source false \
-    --security true \
+    --security false \
     --win32-loader false \
     ${MIRROR_OPTS} \
     "${@}"
