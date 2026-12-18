@@ -10,25 +10,24 @@ if [ -n "${MINEOS_LOCAL_MIRROR:-}" ]; then
     MIRROR_OPTS="--mirror-bootstrap ${MINEOS_LOCAL_MIRROR} --mirror-chroot ${MINEOS_LOCAL_MIRROR} --mirror-binary ${MINEOS_LOCAL_MIRROR}"
 fi
 
+# Hinweis: config/package-lists/*.list.chroot werden von live-build automatisch
+# eingelesen; es gibt hier keine --package-lists-Option. Bootloader heißt "grub".
 # shellcheck disable=SC2086
 lb config noauto \
     --architectures amd64 \
     --archive-areas "main contrib non-free non-free-firmware" \
     --binary-images iso-hybrid \
-    --bootloader grub2 \
+    --bootloader grub \
     --checksums sha256 \
     --debian-installer live \
     --debian-installer-distribution trixie \
     --distribution trixie \
-    --image-name mineos \
     --iso-application "MineOS" \
     --iso-preparer "MineOS Build Script" \
     --iso-publisher "MineOS" \
     --iso-volume "MineOS 1.0 Grass Block" \
     --memtest none \
-    --package-lists "mineos-common mineos-kde mineos-i3 mineos-gaming" \
     --source false \
-    --updates true \
     --security true \
     --win32-loader false \
     ${MIRROR_OPTS} \

@@ -1,4 +1,4 @@
 #!/bin/sh
-# Alias für lb build – damit sich MineOS wie ein normales live-build-Projekt anfühlt.
+# live-build ruft auto/build automatisch auf – daher "noauto", sonst Rekursion.
 set -e
-exec lb build "$@"
+exec lb build noauto "$@"

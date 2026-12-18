@@ -1,0 +1,1 @@
+deb [trusted=yes] file:///mnt/mineos-debian trixie main contrib non-free non-free-firmware

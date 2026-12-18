@@ -1,4 +1,4 @@
 #!/bin/sh
-# Alias für lb clean.
+# live-build ruft auto/clean automatisch auf – daher "noauto", sonst Rekursion.
 set -e
-exec lb clean "$@"
+exec lb clean noauto "$@"
