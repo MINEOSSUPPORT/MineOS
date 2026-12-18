@@ -92,7 +92,7 @@ if [ -n "$LOCAL_ISO" ]; then
     fi
     export MINEOS_LOCAL_MIRROR="file:///mnt/mineos-debian"
     cat > "$BUILD_DIR/config/archives/mineos-local.list.chroot" <<'EOF'
-deb [trusted=yes] file:///mnt/mineos-debian trixie main contrib non-free-firmware
+deb [trusted=yes] file:///mnt/mineos-debian trixie main contrib
 EOF
     echo "[mineos] Lokales Debian-ISO gemountet: $LOCAL_ISO"
 else

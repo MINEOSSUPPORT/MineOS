@@ -10,7 +10,7 @@ ARCHIVE_AREAS="main contrib non-free non-free-firmware"
 APT_SECURE=""
 MIRROR_OPTS=""
 if [ -n "${MINEOS_LOCAL_MIRROR:-}" ]; then
-    ARCHIVE_AREAS="main contrib non-free-firmware"
+    ARCHIVE_AREAS="main contrib"
     APT_SECURE="--apt-secure false"
     MIRROR_OPTS="--mirror-bootstrap ${MINEOS_LOCAL_MIRROR} --mirror-chroot ${MINEOS_LOCAL_MIRROR} --mirror-binary ${MINEOS_LOCAL_MIRROR}"
 fi

@@ -2,20 +2,30 @@
 
 ## Voraussetzungen
 
-Empfohlen: Debian 12/13 oder Ubuntu 24.04 (WSL2 funktioniert für das Staging und die Validierung; für ein sauberes ISO eine echte Debian-Umgebung nutzen).
+Empfohlen: Debian 12/13 oder Ubuntu 24.04. Unter WSL2 **muss** das live-build-Arbeitsverzeichnis im nativen WSL-Dateisystem liegen (`/mnt/c` funktioniert wegen `chroot` nicht).
 
 ```bash
 sudo apt update
 sudo apt install live-build xorriso librsvg2-bin debootstrap \
-                 curl wget ca-certificates git python3 gettext-base
+                 curl wget ca-certificates git python3 gettext-base \
+                 debian-archive-keyring
 ```
 
-## Standard-Build (online)
+## Standard-Build (online, empfohlen)
 
 ```bash
 cd build
 ./build.sh
 ```
+
+Unter WSL2:
+
+```bash
+cd /mnt/c/Users/julia/Desktop/MineOS
+./build/build.sh --work-dir /root/mineos-build
+```
+
+Die Debian-Pakete werden dabei direkt vom offiziellen Mirror `deb.debian.org` geladen. Das ist der zuverlässigste Weg – die DVD-1 enthält keine `Release.gpg` und keine `binary-all`-Metadaten, was `debootstrap` abbrechen lässt.
 
 Das Skript:
 1. ruft `scripts/validate.sh`,
@@ -31,7 +41,7 @@ cd build
 ./build.sh --local-iso /mnt/c/Users/julia/Desktop/LINUXISO/Debian-DVD.iso
 ```
 
-Das ISO wird read-only unter `/mnt/mineos-debian` gemountet und als `file://`-Apt-Quelle eingetragen. Prism Launcher und OneClient kommen weiterhin aus dem Netz (Backports/Releases). `--offline` bricht ab, wenn das Netz für diese beiden fehlt.
+Das ISO wird read-only unter `/mnt/mineos-debian` gemountet und als `file://`-Apt-Quelle eingetragen. **Hinweis:** Die offizielle DVD-1 hat nur `main`/`contrib` und keine `Release.gpg`; `debootstrap` bricht damit ab. Für den ISO-Bau daher den Standard-Build ohne `--local-iso` nutzen oder eine vollständige Netzwerkquelle verwenden. Prism Launcher und OneClient kommen weiterhin aus dem Netz (Backports/Releases).
 
 ## Nur Stagen (ohne ISO-Bau)
 
