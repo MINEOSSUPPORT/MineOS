@@ -1,0 +1,4 @@
+#!/bin/sh
+# Alias für lb build – damit sich MineOS wie ein normales live-build-Projekt anfühlt.
+set -e
+exec lb build "$@"

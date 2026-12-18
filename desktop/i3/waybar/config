@@ -1,0 +1,152 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 32,
+  "spacing": 6,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "margin-bottom": 0,
+  "reload_style_on_change": true,
+
+  "modules-left": [
+    "custom/launcher",
+    "sway/workspaces",
+    "sway/mode",
+    "sway/window"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "network",
+    "pulseaudio",
+    "battery",
+    "tray",
+    "custom/power"
+  ],
+
+  "custom/launcher": {
+    "format": "⛏ MineOS",
+    "tooltip": true,
+    "tooltip-format": "MineOS Launcher\nLinks: Apps\nRechts: Power-Menü",
+    "on-click": "rofi -show drun -theme ~/.config/rofi/mineos.rasi",
+    "on-click-right": "~/.config/i3/scripts/powermenu.sh"
+  },
+
+  "sway/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": false,
+    "format": "{name}",
+    "format-icons": {
+      "urgent": "!",
+      "focused": "*",
+      "default": ""
+    }
+  },
+
+  "sway/mode": {
+    "format": "<span style=\"italic\">{}</span>",
+    "tooltip": false
+  },
+
+  "sway/window": {
+    "format": "{title}",
+    "max-length": 60,
+    "rewrite": {
+      "": "MineOS Desktop"
+    },
+    "tooltip": true
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "🕒 {:%a %d.%m.%Y  %H:%M:%S}",
+    "format-alt": "🕒 {:%A, %d. %B %Y  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#A5D66A'><b>{}</b></span>",
+        "days": "<span color='#E8F0E6'>{}</span>",
+        "weeks": "<span color='#6AB7FF'>W{}</span>",
+        "weekdays": "<span color='#F2B94B'><b>{}</b></span>",
+        "today": "<span color='#0E1210' background='#7CB342'><b>{}</b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": "CPU {usage}%",
+    "tooltip": true,
+    "on-click": "sh -c 'command -v xfce4-terminal >/dev/null 2>&1 && xfce4-terminal -e htop || command -v xterm >/dev/null 2>&1 && xterm -e top'"
+  },
+
+  "memory": {
+    "interval": 3,
+    "format": "RAM {used:0.1f}G/{total:0.1f}G",
+    "tooltip-format": "RAM: {used:0.2f} GiB / {total:0.2f} GiB ({percentage}%)\nSwap: {swapUsed:0.2f} GiB / {swapTotal:0.2f} GiB",
+    "on-click": "sh -c 'command -v xfce4-terminal >/dev/null 2>&1 && xfce4-terminal -e htop || command -v xterm >/dev/null 2>&1 && xterm -e top'"
+  },
+
+  "network": {
+    "interval": 3,
+    "format-wifi": "WLAN {essid} {signalStrength}%",
+    "format-ethernet": "NET {ifname} {ipaddr}",
+    "format-linked": "NET {ifname} (kein IP)",
+    "format-disconnected": "NET offline",
+    "tooltip-format": "{ifname} via {gwaddr}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-disconnected": "Keine Netzwerkverbindung",
+    "on-click": "sh -c 'command -v nm-connection-editor >/dev/null 2>&1 && nm-connection-editor'"
+  },
+
+  "pulseaudio": {
+    "format": "VOL {volume}%",
+    "format-muted": "VOL stumm",
+    "format-bluetooth": "BT {volume}%",
+    "format-bluetooth-muted": "BT stumm",
+    "scroll-step": 5,
+    "on-click": "~/.config/i3/scripts/volume.sh mute",
+    "on-click-right": "sh -c 'command -v pavucontrol >/dev/null 2>&1 && pavucontrol'",
+    "on-scroll-up": "~/.config/i3/scripts/volume.sh up",
+    "on-scroll-down": "~/.config/i3/scripts/volume.sh down",
+    "tooltip-format": "{desc}\nLautstärke: {volume}%"
+  },
+
+  "battery": {
+    "interval": 10,
+    "states": {
+      "warning": 25,
+      "critical": 10
+    },
+    "format": "BAT {capacity}%",
+    "format-charging": "BAT {capacity}%+",
+    "format-plugged": "BAT {capacity}%=",
+    "format-full": "BAT voll",
+    "tooltip-format": "{timeTo}\nKapazität: {capacity}%"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": true,
+    "tooltip-format": "Power-Menü",
+    "on-click": "~/.config/i3/scripts/powermenu.sh"
+  }
+}

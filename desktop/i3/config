@@ -1,0 +1,354 @@
+# MineOS i3-Konfiguration
+# Pfad: ~/.config/i3/config
+# MineOS Design: Darkmode-first, Akzent #7CB342
+# Tagline: "Baue dein Desktop. Block für Block."
+
+########################################
+# Variablen
+########################################
+set $mod Mod4
+set $alt Mod1
+
+# Anwendungen
+set $terminal xfce4-terminal
+set $terminal_fallback xterm
+set $browser xdg-open https://
+set $filemanager thunar
+set $launcher rofi -show drun -theme ~/.config/rofi/mineos.rasi
+set $runmenu rofi -show run -theme ~/.config/rofi/mineos.rasi
+set $powermenu ~/.config/i3/scripts/powermenu.sh
+
+# Schrift (Fallback-Kette)
+set $font pango:JetBrains Mono, DejaVu Sans Mono, monospace 10
+
+# Farben (MineOS-Palette)
+set $bg        #0E1210
+set $panel     #161B18
+set $surface   #1D2420
+set $text      #E8F0E6
+set $muted     #9AA59A
+set $accent    #7CB342
+set $accent2   #A5D66A
+set $warn      #F2B94B
+set $danger    #D96C6C
+set $dirt      #8D6E63
+set $sky       #6AB7FF
+set $border    #2A332E
+set $focusborder #7CB342
+
+########################################
+# Allgemein
+########################################
+font $font
+floating_modifier $mod
+workspace_auto_back_and_forth yes
+focus_follows_mouse yes
+mouse_warping output
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders smart
+popup_during_fullscreen smart
+focus_wrapping yes
+
+########################################
+# Gaps (i3-gaps / i3 >= 4.22)
+########################################
+gaps inner 10
+gaps outer 4
+smart_gaps on
+smart_borders on
+
+# Gaps bei Bedarf anpassen
+bindsym $mod+g gaps inner current plus 2
+bindsym $mod+Shift+g gaps inner current minus 2
+bindsym $mod+Ctrl+g gaps outer current plus 2
+bindsym $mod+Ctrl+Shift+g gaps outer current minus 2
+bindsym $mod+Shift+bracketleft gaps inner all set 0; gaps outer all set 0
+bindsym $mod+Shift+bracketright gaps inner all set 10; gaps outer all set 4
+
+########################################
+# Workspaces
+########################################
+set $ws1 "1:󰎤 Home"
+set $ws2 "2:󰈹 Web"
+set $ws3 "3:󰅬 Dev"
+set $ws4 "4:󰉋 Files"
+set $ws5 "5:󰭹 Chat"
+set $ws6 "6:󰎆 Media"
+set $ws7 "7:󰒓 Sys"
+set $ws8 "8:󰆼 Music"
+set $ws9 "9:󰊗 Game"
+set $ws10 "10:󰍹 Misc"
+
+# Workspace wechseln
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# Fenster auf Workspace verschieben
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Fenster verschieben und folgen
+bindsym $mod+Ctrl+1 move container to workspace number $ws1; workspace number $ws1
+bindsym $mod+Ctrl+2 move container to workspace number $ws2; workspace number $ws2
+bindsym $mod+Ctrl+3 move container to workspace number $ws3; workspace number $ws3
+bindsym $mod+Ctrl+4 move container to workspace number $ws4; workspace number $ws4
+bindsym $mod+Ctrl+5 move container to workspace number $ws5; workspace number $ws5
+bindsym $mod+Ctrl+6 move container to workspace number $ws6; workspace number $ws6
+bindsym $mod+Ctrl+7 move container to workspace number $ws7; workspace number $ws7
+bindsym $mod+Ctrl+8 move container to workspace number $ws8; workspace number $ws8
+bindsym $mod+Ctrl+9 move container to workspace number $ws9; workspace number $ws9
+bindsym $mod+Ctrl+0 move container to workspace number $ws10; workspace number $ws10
+
+# Vorheriger/nächster Workspace
+bindsym $mod+Tab workspace back_and_forth
+bindsym $mod+Ctrl+Right workspace next
+bindsym $mod+Ctrl+Left workspace prev
+
+########################################
+# Starten / Schließen
+########################################
+bindsym $mod+Return exec --no-startup-id sh -c 'command -v xfce4-terminal >/dev/null 2>&1 && exec xfce4-terminal || command -v alacritty >/dev/null 2>&1 && exec alacritty || exec xterm'
+bindsym $mod+Shift+Return exec --no-startup-id xterm
+bindsym $mod+d exec --no-startup-id $launcher
+bindsym $mod+Shift+d exec --no-startup-id $runmenu
+bindsym $mod+b exec --no-startup-id sh -c 'command -v firefox >/dev/null 2>&1 && exec firefox || command -v chromium >/dev/null 2>&1 && exec chromium || command -v xdg-open >/dev/null 2>&1 && exec xdg-open https://mineos.local'
+bindsym $mod+e exec --no-startup-id sh -c 'command -v thunar >/dev/null 2>&1 && exec thunar || command -v nautilus >/dev/null 2>&1 && exec nautilus || command -v pcmanfm >/dev/null 2>&1 && exec pcmanfm'
+bindsym $mod+Shift+q kill
+bindsym $mod+q kill
+
+########################################
+# Fokus (Vim-Keys + Pfeiltasten)
+########################################
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Fokus Eltern/Kind
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
+
+########################################
+# Fenster verschieben
+########################################
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+########################################
+# Layout / Größe
+########################################
+bindsym $mod+v split v
+bindsym $mod+Shift+v split h
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+t layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+Shift+t sticky toggle
+
+# Resize-Modus
+mode "resize" {
+        # Vim-Keys
+        bindsym h resize shrink width 10 px or 2 ppt
+        bindsym j resize grow height 10 px or 2 ppt
+        bindsym k resize shrink height 10 px or 2 ppt
+        bindsym l resize grow width 10 px or 2 ppt
+
+        # Pfeiltasten
+        bindsym Left resize shrink width 10 px or 2 ppt
+        bindsym Down resize grow height 10 px or 2 ppt
+        bindsym Up resize shrink height 10 px or 2 ppt
+        bindsym Right resize grow width 10 px or 2 ppt
+
+        # Feiner
+        bindsym Shift+h resize shrink width 2 px or 1 ppt
+        bindsym Shift+j resize grow height 2 px or 1 ppt
+        bindsym Shift+k resize shrink height 2 px or 1 ppt
+        bindsym Shift+l resize grow width 2 px or 1 ppt
+
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+########################################
+# Scratchpad
+########################################
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+########################################
+# System / Session
+########################################
+# Reload/Restart (sicher)
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# Exit mit Bestätigung über rofi (kein versehentliches Beenden)
+bindsym $mod+Shift+e exec --no-startup-id "sh -c 'choice=$(printf \"Nein\\nJa, i3 beenden\" | rofi -dmenu -i -p \"MineOS: i3 wirklich beenden?\" -theme ~/.config/rofi/mineos.rasi); [ \"$choice\" = \"Ja, i3 beenden\" ] && i3-msg exit'"
+
+# Bildschirm sperren (falls installiert)
+bindsym $mod+Shift+x exec --no-startup-id sh -c 'command -v i3lock >/dev/null 2>&1 && i3lock -c 0E1210 || command -v xdg-screensaver >/dev/null 2>&1 && xdg-screensaver lock'
+
+# Powermenu
+bindsym $mod+Pause exec --no-startup-id $powermenu
+bindsym $mod+Shift+p exec --no-startup-id $powermenu
+
+########################################
+# Screenshots
+########################################
+# Vollbild
+bindsym Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh full
+# Aktives Fenster
+bindsym $mod+Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh window
+# Auswahl (falls import/scrot -s verfügbar)
+bindsym Shift+Print exec --no-startup-id ~/.config/i3/scripts/screenshot.sh select
+
+########################################
+# Lautstärke / Helligkeit / Medien
+########################################
+# Lautstärke (PulseAudio/PipeWire via pactl, Fallback amixer im Script)
+bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.config/i3/scripts/volume.sh up
+bindsym XF86AudioLowerVolume exec --no-startup-id ~/.config/i3/scripts/volume.sh down
+bindsym XF86AudioMute exec --no-startup-id ~/.config/i3/scripts/volume.sh mute
+bindsym XF86AudioMicMute exec --no-startup-id ~/.config/i3/scripts/volume.sh mic-mute
+
+# Helligkeit
+bindsym XF86MonBrightnessUp exec --no-startup-id ~/.config/i3/scripts/brightness.sh up
+bindsym XF86MonBrightnessDown exec --no-startup-id ~/.config/i3/scripts/brightness.sh down
+
+# Mediensteuerung (playerctl, optional)
+bindsym XF86AudioPlay exec --no-startup-id sh -c 'command -v playerctl >/dev/null 2>&1 && playerctl play-pause'
+bindsym XF86AudioNext exec --no-startup-id sh -c 'command -v playerctl >/dev/null 2>&1 && playerctl next'
+bindsym XF86AudioPrev exec --no-startup-id sh -c 'command -v playerctl >/dev/null 2>&1 && playerctl previous'
+bindsym XF86AudioStop exec --no-startup-id sh -c 'command -v playerctl >/dev/null 2>&1 && playerctl stop'
+
+########################################
+# Fensterregeln (Floating/Assign)
+########################################
+# Dialoge/Fenstertypen
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [window_role="Preferences"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [window_type="menu"] floating enable
+
+# Häufige Utility-Fenster
+for_window [class="Pavucontrol"] floating enable, resize set 900 600, move position center
+for_window [class="pavucontrol"] floating enable, resize set 900 600, move position center
+for_window [class="Nm-connection-editor"] floating enable, move position center
+for_window [class="Blueman-manager"] floating enable, move position center
+for_window [class="Lxappearance"] floating enable, move position center
+for_window [class="Arandr"] floating enable, move position center
+for_window [class="Galculator"] floating enable, move position center
+for_window [class="Gnome-calculator"] floating enable, move position center
+for_window [title="Picture-in-Picture"] floating enable, sticky enable, resize set 640 360, move position 1260 700
+for_window [class="MineOS-Welcome"] floating enable, move position center
+for_window [title="MineOS Welcome"] floating enable, move position center
+for_window [class="feh"] floating enable, move position center
+
+# Zuordnungen (optional, nur wenn sinnvoll)
+assign [class="Firefox"] number $ws2
+assign [class="firefox"] number $ws2
+assign [class="Chromium"] number $ws2
+assign [class="Code"] number $ws3
+assign [class="code-oss"] number $ws3
+assign [class="Thunar"] number $ws4
+assign [class="Nautilus"] number $ws4
+assign [class="discord"] number $ws5
+assign [class="TelegramDesktop"] number $ws5
+assign [class="Spotify"] number $ws8
+
+########################################
+# Farben (MineOS)
+########################################
+# class                 border      background  text     indicator   child_border
+client.focused          $focusborder $panel      $text    $accent2    $focusborder
+client.focused_inactive $border      $bg         $muted   $border     $border
+client.unfocused        $border      $bg         $muted   $border     $border
+client.urgent           $warn        $warn       $bg      $warn       $warn
+client.placeholder      $surface     $bg         $muted   $surface    $surface
+client.background       $bg
+
+########################################
+# Bar
+########################################
+# Primär: Polybar (separates Config/Startskript via Autostart).
+# i3bar wird hier absichtlich NICHT gestartet, um Doppelbalken zu vermeiden.
+# Fallback: Wenn Polybar nicht genutzt werden soll, diese Zeile auskommentieren
+# und den i3bar-Block unten aktivieren.
+#
+# bar {
+#     status_command i3status -c ~/.config/i3/i3status/config
+#     position bottom
+#     tray_output primary
+#     font $font
+#     separator_symbol " | "
+#     colors {
+#         background $panel
+#         statusline $text
+#         separator  $border
+#         focused_workspace  $accent $accent $bg
+#         active_workspace   $surface $surface $text
+#         inactive_workspace $panel $panel $muted
+#         urgent_workspace   $warn $warn $bg
+#         binding_mode       $sky $sky $bg
+#     }
+# }
+
+########################################
+# Autostart (nur starten, wenn vorhanden)
+########################################
+# Basis-Autostart über Skript (idempotent/prüft Befehle)
+exec_always --no-startup-id ~/.config/i3/scripts/autostart.sh
+
+# PolicyKit-Agent (für grafische Rechteabfragen)
+exec --no-startup-id sh -c 'command -v /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 && /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 || command -v /usr/libexec/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 && /usr/libexec/polkit-gnome-authentication-agent-1'
+
+# Netzwerk-Applet
+exec --no-startup-id sh -c 'command -v nm-applet >/dev/null 2>&1 && nm-applet'
+
+# Compositor (Picom) für leichte Transparenz/Shadow
+exec --no-startup-id sh -c 'command -v picom >/dev/null 2>&1 && picom --daemon'
+
+# Bildschirmhintergrund (PNG bevorzugt, SVG-Fallback)
+exec --no-startup-id sh -c 'if command -v feh >/dev/null 2>&1; then if [ -f /usr/share/mineos/branding/wallpapers/block-grid.png ]; then feh --bg-fill /usr/share/mineos/branding/wallpapers/block-grid.png; elif [ -f /usr/share/mineos/branding/wallpapers/block-grid.svg ]; then feh --bg-fill /usr/share/mineos/branding/wallpapers/block-grid.svg; fi; fi'
+
+# Polybar (primäre Bar)
+exec_always --no-startup-id sh -c 'command -v polybar >/dev/null 2>&1 && (pkill -x polybar >/dev/null 2>&1; polybar -q mineos -c ~/.config/polybar/config.ini & )'
+
+# Optional: Benachrichtigungen (falls vorhanden)
+exec --no-startup-id sh -c 'command -v dunst >/dev/null 2>&1 && dunst'
+
+# Optional: MineOS Willkommensfenster (falls installiert)
+exec --no-startup-id sh -c 'command -v mineos-welcome >/dev/null 2>&1 && mineos-welcome'

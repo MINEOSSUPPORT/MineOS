@@ -1,0 +1,10 @@
+PRETTY_NAME="MineOS 0.1.0 (Grass Block)"
+NAME="MineOS"
+VERSION_ID="0.1.0"
+VERSION="0.1.0 (grassblock)"
+ID=mineos
+ID_LIKE=debian
+HOME_URL="https://github.com/"
+SUPPORT_URL="https://github.com/"
+BUG_REPORT_URL="https://github.com/"
+VERSION_CODENAME=grassblock

@@ -1,0 +1,297 @@
+# MineOS Sway-Konfiguration
+# Pfad: ~/.config/sway/config
+# i3-kompatibel, aber für Wayland/Sway angepasst.
+# Tagline: "Baue dein Desktop. Block für Block."
+
+########################################
+# Variablen
+########################################
+set $mod Mod4
+set $alt Mod1
+
+set $term xfce4-terminal
+set $term_fallback foot
+set $browser firefox
+set $filemanager thunar
+set $menu rofi -show drun -theme ~/.config/rofi/mineos.rasi
+set $runmenu rofi -show run -theme ~/.config/rofi/mineos.rasi
+set $powermenu ~/.config/i3/scripts/powermenu.sh
+
+set $font JetBrains Mono 10
+
+# MineOS Palette
+set $bg        #0E1210
+set $panel     #161B18
+set $surface   #1D2420
+set $text      #E8F0E6
+set $muted     #9AA59A
+set $accent    #7CB342
+set $accent2   #A5D66A
+set $warn      #F2B94B
+set $danger    #D96C6C
+set $dirt      #8D6E63
+set $sky       #6AB7FF
+set $border    #2A332E
+set $focusborder #7CB342
+
+########################################
+# Aussehen / Verhalten
+########################################
+font pango:$font
+default_border pixel 2
+default_floating_border pixel 2
+smart_borders on
+smart_gaps on
+gaps inner 10
+gaps outer 4
+hide_edge_borders smart
+focus_follows_mouse yes
+workspace_auto_back_and_forth yes
+
+# Wallpaper (PNG bevorzugt, SVG-Fallback)
+output * bg /usr/share/mineos/branding/wallpapers/block-grid.png fill $bg
+# Falls nur SVG vorhanden ist, wird unten im Autostart ggf. per swaybg gesetzt.
+
+# Eingaben (Beispiele; bei Bedarf anpassen)
+input type:keyboard {
+    xkb_layout de
+}
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    middle_emulation enabled
+}
+
+########################################
+# Workspaces
+########################################
+set $ws1 "1:Home"
+set $ws2 "2:Web"
+set $ws3 "3:Dev"
+set $ws4 "4:Files"
+set $ws5 "5:Chat"
+set $ws6 "6:Media"
+set $ws7 "7:Sys"
+set $ws8 "8:Music"
+set $ws9 "9:Game"
+set $ws10 "10:Misc"
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+bindsym $mod+Ctrl+1 move container to workspace number $ws1; workspace number $ws1
+bindsym $mod+Ctrl+2 move container to workspace number $ws2; workspace number $ws2
+bindsym $mod+Ctrl+3 move container to workspace number $ws3; workspace number $ws3
+bindsym $mod+Ctrl+4 move container to workspace number $ws4; workspace number $ws4
+bindsym $mod+Ctrl+5 move container to workspace number $ws5; workspace number $ws5
+bindsym $mod+Ctrl+6 move container to workspace number $ws6; workspace number $ws6
+bindsym $mod+Ctrl+7 move container to workspace number $ws7; workspace number $ws7
+bindsym $mod+Ctrl+8 move container to workspace number $ws8; workspace number $ws8
+bindsym $mod+Ctrl+9 move container to workspace number $ws9; workspace number $ws9
+bindsym $mod+Ctrl+0 move container to workspace number $ws10; workspace number $ws10
+
+bindsym $mod+Tab workspace back_and_forth
+bindsym $mod+Ctrl+Right workspace next
+bindsym $mod+Ctrl+Left workspace prev
+
+########################################
+# Starten / Schließen
+########################################
+bindsym $mod+Return exec sh -c 'command -v xfce4-terminal >/dev/null 2>&1 && exec xfce4-terminal || command -v foot >/dev/null 2>&1 && exec foot || command -v alacritty >/dev/null 2>&1 && exec alacritty || exec xterm'
+bindsym $mod+Shift+Return exec xterm
+bindsym $mod+d exec $menu
+bindsym $mod+Shift+d exec $runmenu
+bindsym $mod+b exec sh -c 'command -v firefox >/dev/null 2>&1 && exec firefox || command -v chromium >/dev/null 2>&1 && exec chromium || command -v xdg-open >/dev/null 2>&1 && exec xdg-open https://mineos.local'
+bindsym $mod+e exec sh -c 'command -v thunar >/dev/null 2>&1 && exec thunar || command -v nautilus >/dev/null 2>&1 && exec nautilus || command -v pcmanfm >/dev/null 2>&1 && exec pcmanfm'
+bindsym $mod+q kill
+bindsym $mod+Shift+q kill
+
+########################################
+# Fokus / Verschieben
+########################################
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
+
+########################################
+# Layout / Größe
+########################################
+bindsym $mod+v split v
+bindsym $mod+Shift+v split h
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+t layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+mode "resize" {
+    bindsym h resize shrink width 10 px
+    bindsym j resize grow height 10 px
+    bindsym k resize shrink height 10 px
+    bindsym l resize grow width 10 px
+
+    bindsym Left resize shrink width 10 px
+    bindsym Down resize grow height 10 px
+    bindsym Up resize shrink height 10 px
+    bindsym Right resize grow width 10 px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+########################################
+# Scratchpad
+########################################
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+########################################
+# Screenshots / Audio / Helligkeit
+########################################
+# Screenshots (grim/slurp falls vorhanden, sonst i3-Skript als Fallback)
+bindsym Print exec sh -c 'mkdir -p "$HOME/Pictures/Screenshots"; if command -v grim >/dev/null 2>&1; then grim "$HOME/Pictures/Screenshots/mineos-screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"; elif command -v scrot >/dev/null 2>&1; then ~/.config/i3/scripts/screenshot.sh full; fi'
+bindsym Shift+Print exec sh -c 'mkdir -p "$HOME/Pictures/Screenshots"; if command -v grim >/dev/null 2>&1 && command -v slurp >/dev/null 2>&1; then grim -g "$(slurp)" "$HOME/Pictures/Screenshots/mineos-screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"; elif command -v scrot >/dev/null 2>&1; then ~/.config/i3/scripts/screenshot.sh select; fi'
+bindsym $mod+Print exec sh -c 'mkdir -p "$HOME/Pictures/Screenshots"; if command -v grim >/dev/null 2>&1 && command -v slurp >/dev/null 2>&1 && command -v swaymsg >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then geom=$(swaymsg -t get_tree | jq -r ".. | select(.focused?) | .rect | \"\\(.x),\\(.y) \\(.width)x\\(.height)\""); grim -g "$geom" "$HOME/Pictures/Screenshots/mineos-screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"; elif command -v scrot >/dev/null 2>&1; then ~/.config/i3/scripts/screenshot.sh window; fi'
+
+# Lautstärke / Mikrofon
+bindsym XF86AudioRaiseVolume exec ~/.config/i3/scripts/volume.sh up
+bindsym XF86AudioLowerVolume exec ~/.config/i3/scripts/volume.sh down
+bindsym XF86AudioMute exec ~/.config/i3/scripts/volume.sh mute
+bindsym XF86AudioMicMute exec ~/.config/i3/scripts/volume.sh mic-mute
+
+# Helligkeit
+bindsym XF86MonBrightnessUp exec ~/.config/i3/scripts/brightness.sh up
+bindsym XF86MonBrightnessDown exec ~/.config/i3/scripts/brightness.sh down
+
+# Medien
+bindsym XF86AudioPlay exec sh -c 'command -v playerctl >/dev/null 2>&1 && playerctl play-pause'
+bindsym XF86AudioNext exec sh -c 'command -v playerctl >/dev/null 2>&1 && playerctl next'
+bindsym XF86AudioPrev exec sh -c 'command -v playerctl >/dev/null 2>&1 && playerctl previous'
+
+########################################
+# System / Session
+########################################
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec sh -c 'choice=$(printf "Nein\nJa, Sway beenden" | rofi -dmenu -i -p "MineOS: Sway wirklich beenden?" -theme ~/.config/rofi/mineos.rasi); [ "$choice" = "Ja, Sway beenden" ] && swaymsg exit'
+bindsym $mod+Shift+x exec sh -c 'command -v swaylock >/dev/null 2>&1 && swaylock -f -c 0E1210 || command -v loginctl >/dev/null 2>&1 && loginctl lock-session'
+bindsym $mod+Shift+p exec $powermenu
+bindsym $mod+Pause exec $powermenu
+
+########################################
+# Floating-Regeln
+########################################
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [window_role="Preferences"] floating enable
+for_window [app_id="pavucontrol"] floating enable, resize set 900 600
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="lxappearance"] floating enable
+for_window [app_id="galculator"] floating enable
+for_window [app_id="org.gnome.Calculator"] floating enable
+for_window [title="Picture-in-Picture"] floating enable, sticky enable
+for_window [title="MineOS Welcome"] floating enable
+
+# XWayland-Fensterklassen (falls vorhanden)
+for_window [class="Pavucontrol"] floating enable, resize set 900 600
+for_window [class="Nm-connection-editor"] floating enable
+
+########################################
+# Farben (MineOS)
+########################################
+# class                 border      background  text     indicator   child_border
+client.focused          $focusborder $panel      $text    $accent2    $focusborder
+client.focused_inactive $border      $bg         $muted   $border     $border
+client.unfocused        $border      $bg         $muted   $border     $border
+client.urgent           $warn        $warn       $bg      $warn       $warn
+client.placeholder      $surface     $bg         $muted   $surface    $surface
+client.background       $bg
+
+########################################
+# Bar
+########################################
+# Waybar ist die primäre Bar unter Sway.
+bar {
+    swaybar_command waybar
+}
+
+# Falls kein Waybar vorhanden ist, kann stattdessen swaybar genutzt werden:
+# bar {
+#     position bottom
+#     status_command i3status -c ~/.config/i3/i3status/config
+#     colors {
+#         background $panel
+#         statusline $text
+#         separator  $border
+#         focused_workspace  $accent $accent $bg
+#         active_workspace   $surface $surface $text
+#         inactive_workspace $panel $panel $muted
+#         urgent_workspace   $warn $warn $bg
+#         binding_mode       $sky $sky $bg
+#     }
+# }
+
+########################################
+# Autostart (Wayland/Sway)
+########################################
+# PolicyKit-Agent
+exec sh -c 'command -v /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 && /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 || command -v /usr/libexec/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 && /usr/libexec/polkit-gnome-authentication-agent-1'
+
+# Netzwerk-Applet (benötigt ggf. XWayland/Tray-Unterstützung)
+exec sh -c 'command -v nm-applet >/dev/null 2>&1 && nm-applet --indicator'
+
+# Benachrichtigungen (Wayland)
+exec sh -c 'command -v mako >/dev/null 2>&1 && mako'
+
+# Wallpaper-Fallback falls PNG nicht geladen werden kann / SVG genutzt werden soll
+exec sh -c 'if command -v swaybg >/dev/null 2>&1; then if [ -f /usr/share/mineos/branding/wallpapers/block-grid.png ]; then pkill -x swaybg >/dev/null 2>&1; swaybg -m fill -i /usr/share/mineos/branding/wallpapers/block-grid.png & elif [ -f /usr/share/mineos/branding/wallpapers/block-grid.svg ]; then pkill -x swaybg >/dev/null 2>&1; swaybg -m fill -i /usr/share/mineos/branding/wallpapers/block-grid.svg & fi; fi'
+
+# Idle/Lock (optional, nur wenn vorhanden)
+exec sh -c 'command -v swayidle >/dev/null 2>&1 && command -v swaylock >/dev/null 2>&1 && swayidle -w timeout 600 "swaylock -f -c 0E1210" timeout 900 "swaymsg \"output * dpms off\"" resume "swaymsg \"output * dpms on\"" before-sleep "swaylock -f -c 0E1210"'
+
+# MineOS Welcome (optional)
+exec sh -c 'command -v mineos-welcome >/dev/null 2>&1 && mineos-welcome'
+
+# Hinweis zu SwayFX: Diese Konfiguration bleibt Sway-kompatibel.
+# SwayFX-spezifische Optionen (blur/corner-radius) können optional lokal ergänzt werden.

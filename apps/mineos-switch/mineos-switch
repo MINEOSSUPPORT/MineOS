@@ -1,0 +1,182 @@
+#!/usr/bin/env bash
+# mineos-switch – Desktop-Session von MineOS wechseln.
+# Usage: mineos-switch {kde|i3|sway|--menu|--status}
+set -u
+
+VERSION="1.0.0"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+MINEOS_DIR="$CONFIG_DIR/mineos"
+SESSION_FILE="$MINEOS_DIR/session"
+XINITRC="$HOME/.xinitrc"
+DMRC="$HOME/.dmrc"
+SDDM_CONFIG="/var/lib/sddm/.config"
+
+log() { printf '[mineos-switch] %s\n' "$*"; }
+err() { printf '[mineos-switch] FEHLER: %s\n' "$*" >&2; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+mkdir -p "$MINEOS_DIR" 2>/dev/null || true
+
+current_session() {
+    if [ -f "$SESSION_FILE" ]; then
+        tr -d '[:space:]' < "$SESSION_FILE"
+    else
+        printf 'kde'
+    fi
+}
+
+# Kopiert die Rice-Configs aus /usr/share/mineos in das Home des Users.
+# Wichtig: Die Skripte unter ~/.config/i3/scripts werden von i3, Polybar
+# und Sway gleichzeitig benutzt.
+install_configs() {
+    local session="$1"
+    local src="/usr/share/mineos/desktops"
+    [ -d "$src" ] || return 0
+    if [ "$session" = "i3" ] || [ "$session" = "sway" ]; then
+        mkdir -p "$CONFIG_DIR/i3/scripts" "$CONFIG_DIR/rofi" \
+                 "$CONFIG_DIR/polybar" "$CONFIG_DIR/waybar" 2>/dev/null || true
+        cp -a "$src/i3/scripts/." "$CONFIG_DIR/i3/scripts/" 2>/dev/null || true
+        cp -a "$src/i3/rofi/."    "$CONFIG_DIR/rofi/" 2>/dev/null || true
+        chmod +x "$CONFIG_DIR"/i3/scripts/* 2>/dev/null || true
+    fi
+    case "$session" in
+        i3)
+            [ -f "$src/i3/config" ] && cp "$src/i3/config" "$CONFIG_DIR/i3/config"
+            cp -a "$src/i3/polybar/." "$CONFIG_DIR/polybar/" 2>/dev/null || true
+            cp -a "$src/i3/waybar/."  "$CONFIG_DIR/waybar/" 2>/dev/null || true
+            mkdir -p "$CONFIG_DIR/i3status" 2>/dev/null || true
+            cp -a "$src/i3/i3status/." "$CONFIG_DIR/i3status/" 2>/dev/null || true
+            ;;
+        sway)
+            mkdir -p "$CONFIG_DIR/sway" 2>/dev/null || true
+            [ -f "$src/sway/config" ] && cp "$src/sway/config" "$CONFIG_DIR/sway/config"
+            cp -a "$src/i3/waybar/." "$CONFIG_DIR/waybar/" 2>/dev/null || true
+            ;;
+    esac
+    log "Rice-Configs installiert: $session"
+}
+
+write_session() {
+    local session="$1"
+    printf '%s\n' "$session" > "$SESSION_FILE" 2>/dev/null || {
+        err "Session-Datei $SESSION_FILE konnte nicht geschrieben werden"
+        return 1
+    }
+    install_configs "$session"
+    case "$session" in
+        kde) exec_line="exec startplasma-x11" ;;
+        i3)  exec_line="exec i3" ;;
+        sway) exec_line="exec sway" ;;
+        *) err "Unbekannte Session: $session"; return 1 ;;
+    esac
+
+    # .xinitrc idempotent ersetzen: alte MineOS-Zeile entfernen, neue setzen.
+    local tmp="${XINITRC}.mineos.tmp"
+    if [ -f "$XINITRC" ]; then
+        grep -v -E '^[[:space:]]*exec[[:space:]]+(startplasma-x11|startplasma-wayland|i3|sway)' \
+            "$XINITRC" > "$tmp" 2>/dev/null || true
+    else
+        : > "$tmp"
+    fi
+    # Alte MineOS-Markierung entfernen (falls vorhanden).
+    grep -v '# MineOS session:' "$tmp" > "${tmp}.2" 2>/dev/null || true
+    mv "${tmp}.2" "$tmp" 2>/dev/null || true
+    {
+        printf '# MineOS session: %s\n' "$session"
+        printf '%s\n' "$exec_line"
+    } >> "$tmp"
+    mv "$tmp" "$XINITRC" 2>/dev/null || {
+        err "$XINITRC konnte nicht geschrieben werden"
+        return 1
+    }
+    chmod 644 "$XINITRC" 2>/dev/null || true
+    log "$XINITRC aktualisiert: $exec_line"
+
+    # SDDM: ~/.dmrc schreiben; systemweite Config nur mit Root-Rechten.
+    {
+        printf '[Session]\n'
+        case "$session" in
+            kde)  printf 'Desktop=plasma\n' ;;
+            i3)   printf 'Desktop=i3\n' ;;
+            sway) printf 'Desktop=sway\n' ;;
+        esac
+        printf 'Language=de_DE.UTF-8\n'
+    } > "$DMRC" 2>/dev/null || true
+    log "$DMRC aktualisiert"
+
+    if [ -d "$SDDM_CONFIG" ] && [ -w "$SDDM_CONFIG" ]; then
+        {
+            printf '[LastSession]\n'
+            case "$session" in
+                kde)  printf 'Session=plasma.desktop\n' ;;
+                i3)   printf 'Session=i3.desktop\n' ;;
+                sway) printf 'Session=sway.desktop\n' ;;
+            esac
+        } > "$SDDM_CONFIG/mineos-lastsession.conf" 2>/dev/null || true
+        log "Hinweis: $SDDM_CONFIG/mineos-lastsession.conf geschrieben"
+    else
+        log "Hinweis: $SDDM_CONFIG ist nicht beschreibbar – SDDM nutzt die zuletzt gewählte Session."
+        log "         Optional mit Root: install -Dm644 <datei> $SDDM_CONFIG/mineos-lastsession.conf"
+    fi
+    log "Session '$session' gesetzt. Für SDDM ggf. neu anmelden."
+}
+
+status() {
+    printf 'Aktive MineOS-Session: %s\n' "$(current_session)"
+    if [ -f "$XINITRC" ]; then
+        printf 'startx-Start: %s\n' "$(grep -m1 -E '^[[:space:]]*exec[[:space:]]+' "$XINITRC" || printf 'nicht gesetzt')"
+    else
+        printf 'startx-Start: keine .xinitrc vorhanden\n'
+    fi
+    printf 'Marker: %s\n' "$SESSION_FILE"
+}
+
+menu() {
+    local choice=""
+    if have yad; then
+        choice="$(yad --title='MineOS Desktop wechseln' --width=360 --height=240 \
+            --text='Welchen Desktop möchtest du verwenden?' \
+            --button='KDE Plasma:0' --button='i3:1' --button='sway:2' \
+            --button='Abbrechen:3' 2>/dev/null || true)"
+    elif have zenity; then
+        choice="$(zenity --title='MineOS Desktop wechseln' --width=360 \
+            --list --radiolist --column='Wählen' --column='Desktop' \
+            TRUE 'KDE Plasma' FALSE 'i3' FALSE 'sway' 2>/dev/null | cut -d'|' -f1 || true)"
+        case "$choice" in
+            'KDE Plasma') choice='0' ;; i3) choice='1' ;; sway) choice='2' ;; *) choice='3' ;;
+        esac
+    fi
+    if [ -z "$choice" ] && [ -t 0 ]; then
+        printf 'MineOS Desktop wechseln\n  1) KDE Plasma\n  2) i3\n  3) sway\n  4) Abbrechen\n'
+        printf 'Auswahl [1-4]: '
+        read -r choice || true
+        case "$choice" in
+            1) choice='0' ;; 2) choice='1' ;; 3) choice='2' ;; *) choice='3' ;;
+        esac
+    elif [ -z "$choice" ]; then
+        choice='0'
+    fi
+    case "$choice" in
+        0|kde|KDE*)  write_session kde ;;
+        1|i3|I3*)    write_session i3 ;;
+        2|sway|SWAY*) write_session sway ;;
+        *) log 'Abgebrochen' ;;
+    esac
+}
+
+case "${1:-}" in
+    kde|i3|sway) write_session "$1" ;;
+    --menu|menu|'') menu ;;
+    --status|status) status ;;
+    --version|-V|-v) printf 'mineos-switch %s\n' "$VERSION" ;;
+    --help|-h)
+        printf 'Usage: mineos-switch {kde|i3|sway|--menu|--status}\n'
+        printf 'Setzt ~/.config/mineos/session und ~/.xinitrc.\n'
+        ;;
+    *)
+        err "Unbekannter Befehl: $1"
+        printf 'Usage: mineos-switch {kde|i3|sway|--menu|--status}\n' >&2
+        exit 2
+        ;;
+esac
+exit 0

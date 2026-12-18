@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=MineOS Willkommen
+Name[de]=MineOS Willkommen
+Comment=Erste Schritte und Desktop-Auswahl für MineOS
+Comment[de]=Erste Schritte und Desktop-Auswahl für MineOS
+Exec=mineos-welcome --kde
+Icon=mineos
+Terminal=false
+Categories=System;Settings;
+OnlyShowIn=KDE;
+X-GNOME-Autostart-enabled=true
+StartupNotify=false
+X-KDE-StartupNotify=false
+NoDisplay=false

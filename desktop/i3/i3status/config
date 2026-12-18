@@ -1,0 +1,79 @@
+# MineOS i3status-Fallback-Konfiguration
+# Pfad: ~/.config/i3/i3status/config
+# Nutzung: status_command i3status -c ~/.config/i3/i3status/config
+# Diese Konfiguration ist ein Fallback, wenn Polybar nicht installiert ist.
+
+general {
+    colors = true
+    interval = 5
+    color_good = "#7CB342"
+    color_degraded = "#F2B94B"
+    color_bad = "#D96C6C"
+    color_separator = "#2E3A34"
+    output_format = "i3bar"
+    markup = "none"
+}
+
+order += "wireless _first_"
+order += "ethernet _first_"
+order += "disk /"
+order += "cpu_usage"
+order += "memory"
+order += "volume master"
+order += "battery all"
+order += "tztime local"
+
+wireless _first_ {
+    format_up = "WLAN: (%quality bei %essid) %ip"
+    format_down = "WLAN: aus"
+}
+
+ethernet _first_ {
+    format_up = "NET: %ip (%speed)"
+    format_down = "NET: aus"
+}
+
+disk "/" {
+    format = "DISK: %avail frei"
+    prefix_type = "custom"
+    low_threshold = 10
+    threshold_type = "percentage_avail"
+}
+
+cpu_usage {
+    format = "CPU: %usage"
+    degraded_threshold = 75
+    max_threshold = 90
+}
+
+memory {
+    format = "RAM: %used / %total"
+    threshold_degraded = "15%"
+    threshold_critical = "5%"
+}
+
+volume master {
+    format = "VOL: %volume"
+    format_muted = "VOL: stumm (%volume)"
+    device = "default"
+    mixer = "Master"
+    mixer_idx = 0
+}
+
+battery all {
+    format = "BAT: %status %percentage %remaining"
+    format_down = "BAT: -"
+    status_chr = "LADEN"
+    status_bat = "AKKU"
+    status_unk = "UNBEKANNT"
+    status_full = "VOLL"
+    path = "/sys/class/power_supply/BAT%d/uevent"
+    low_threshold = 15
+    threshold_type = "percentage"
+    integer_battery_capacity = true
+    last_full_capacity = true
+}
+
+tztime local {
+    format = "ZEIT: %d.%m.%Y %H:%M:%S"
+}

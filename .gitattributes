@@ -1,0 +1,22 @@
+# Shell-Skripte und Konfigurationen müssen im Checkout LF-Zeilenenden haben
+* text=auto
+
+*.sh text eol=lf
+*.py text eol=lf
+*.desktop text eol=lf
+*.colors text eol=lf
+*.rasi text eol=lf
+*.css text eol=lf
+*.qml text eol=lf
+*.conf text eol=lf
+*.cfg text eol=lf
+*.chroot text eol=lf
+*.hook.chroot text eol=lf
+*.svg text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+
+# Binärdateien
+*.png binary
+*.iso binary
+*.woff2 binary

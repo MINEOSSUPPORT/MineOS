@@ -1,0 +1,35 @@
+#!/bin/sh
+# live-build Konfiguration für MineOS 0.1 „Grass Block"
+# Aufruf: ./auto/config  (von build.sh erledigt)
+
+set -e
+
+# Optional: lokales Debian-ISO als Apt-Quelle (von build.sh gesetzt)
+MIRROR_OPTS=""
+if [ -n "${MINEOS_LOCAL_MIRROR:-}" ]; then
+    MIRROR_OPTS="--mirror-bootstrap ${MINEOS_LOCAL_MIRROR} --mirror-chroot ${MINEOS_LOCAL_MIRROR} --mirror-binary ${MINEOS_LOCAL_MIRROR}"
+fi
+
+# shellcheck disable=SC2086
+lb config noauto \
+    --architectures amd64 \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --binary-images iso-hybrid \
+    --bootloader grub2 \
+    --checksums sha256 \
+    --debian-installer live \
+    --debian-installer-distribution trixie \
+    --distribution trixie \
+    --image-name mineos \
+    --iso-application "MineOS" \
+    --iso-preparer "MineOS Build Script" \
+    --iso-publisher "MineOS" \
+    --iso-volume "MineOS 0.1 Grass Block" \
+    --memtest none \
+    --package-lists "mineos-common mineos-kde mineos-i3 mineos-gaming" \
+    --source false \
+    --updates true \
+    --security true \
+    --win32-loader false \
+    ${MIRROR_OPTS} \
+    "${@}"

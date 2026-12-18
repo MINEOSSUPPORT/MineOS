@@ -1,0 +1,203 @@
+/*
+ * MineOS Rofi Theme
+ * Pfad: ~/.config/rofi/mineos.rasi
+ * Darkmode-first, grüne Akzente, abgerundete Ecken.
+ */
+
+* {
+    /* MineOS Palette */
+    bg:          #0E1210F2;
+    bg-solid:    #0E1210;
+    panel:       #161B18;
+    surface:     #1D2420;
+    surface-alt: #232C27;
+    text:        #E8F0E6;
+    muted:       #9AA59A;
+    accent:      #7CB342;
+    accent-soft: #A5D66A33;
+    accent2:     #A5D66A;
+    warn:        #F2B94B;
+    danger:      #D96C6C;
+    border:      #2E3A34;
+    transparent: #00000000;
+
+    background-color: @transparent;
+    text-color:       @text;
+    font: "JetBrains Mono 11";
+    border-radius: 10px;
+}
+
+configuration {
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "MineOS";
+    display-run: "Run";
+    display-window: "Fenster";
+    drun-display-format: "{name}";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 720px;
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+mainbox {
+    background-color: @transparent;
+    spacing: 14px;
+    children: [ inputbar, message, listview, mode-switcher ];
+}
+
+inputbar {
+    background-color: @surface;
+    text-color: @text;
+    border: 1px;
+    border-color: @border;
+    border-radius: 10px;
+    padding: 12px 14px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: @accent;
+    text-color: @bg-solid;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font: "JetBrains Mono Bold 11";
+}
+
+entry {
+    background-color: @transparent;
+    text-color: @text;
+    placeholder: "Baue dein Desktop. Block für Block.";
+    placeholder-color: @muted;
+    cursor: text;
+    padding: 6px 4px;
+}
+
+message {
+    background-color: @panel;
+    border: 1px;
+    border-color: @border;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+textbox {
+    background-color: @transparent;
+    text-color: @muted;
+}
+
+listview {
+    background-color: @transparent;
+    lines: 9;
+    columns: 1;
+    fixed-height: true;
+    spacing: 6px;
+    scrollbar: true;
+    cycle: true;
+    dynamic: true;
+    layout: vertical;
+}
+
+scrollbar {
+    width: 6px;
+    handle-width: 6px;
+    handle-color: @accent;
+    background-color: @surface;
+    border-radius: 6px;
+    margin: 0 0 0 8px;
+}
+
+element {
+    background-color: @transparent;
+    text-color: @text;
+    border-radius: 8px;
+    padding: 10px 12px;
+    spacing: 10px;
+    orientation: horizontal;
+    cursor: pointer;
+}
+
+element normal.normal {
+    background-color: @transparent;
+    text-color: @text;
+}
+
+element normal.urgent {
+    background-color: #F2B94B22;
+    text-color: @warn;
+}
+
+element normal.active {
+    background-color: #7CB34222;
+    text-color: @accent2;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: @bg-solid;
+    border: 0px;
+}
+
+element selected.urgent {
+    background-color: @warn;
+    text-color: @bg-solid;
+}
+
+element selected.active {
+    background-color: @accent2;
+    text-color: @bg-solid;
+}
+
+element alternate.normal {
+    background-color: @transparent;
+    text-color: @text;
+}
+
+element-icon {
+    background-color: @transparent;
+    size: 24px;
+    cursor: inherit;
+}
+
+element-text {
+    background-color: @transparent;
+    text-color: inherit;
+    cursor: inherit;
+    vertical-align: 0.5;
+    highlight: bold #A5D66A;
+}
+
+mode-switcher {
+    background-color: @panel;
+    border: 1px;
+    border-color: @border;
+    border-radius: 10px;
+    spacing: 8px;
+    padding: 6px;
+}
+
+button {
+    background-color: @transparent;
+    text-color: @muted;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button selected {
+    background-color: @surface-alt;
+    text-color: @accent2;
+    border: 1px;
+    border-color: @accent;
+}

@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="MineOS Night Blocks wallpaper">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070A09"/>
+      <stop offset="45%" stop-color="#0E1412"/>
+      <stop offset="100%" stop-color="#141A17"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A5D66A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#A5D66A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grassTop" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#7FAF52"/>
+      <stop offset="100%" stop-color="#5E8E35"/>
+    </linearGradient>
+    <linearGradient id="dirtLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7A6158"/>
+      <stop offset="100%" stop-color="#4A3933"/>
+    </linearGradient>
+    <linearGradient id="dirtRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5C4740"/>
+      <stop offset="100%" stop-color="#3E2F2A"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151C18"/>
+      <stop offset="100%" stop-color="#0F1412"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A231D"/>
+      <stop offset="100%" stop-color="#121816"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+    <filter id="starGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Moon-like green glow in sky -->
+  <ellipse cx="1380" cy="260" rx="220" ry="220" fill="url(#moonGlow)"/>
+  <circle cx="1380" cy="260" r="54" fill="#DCEFD0" fill-opacity="0.08"/>
+  <circle cx="1380" cy="260" r="46" fill="#E8F0E6" fill-opacity="0.06"/>
+  <circle cx="1396" cy="246" r="36" fill="#0E1412" fill-opacity="0.9"/>
+
+  <!-- Stars -->
+  <g fill="#E8F0E6">
+    <g filter="url(#starGlow)">
+      <circle cx="180" cy="120" r="2.5" opacity="0.9"/>
+      <circle cx="520" cy="180" r="2" opacity="0.8"/>
+      <circle cx="860" cy="100" r="2.2" opacity="0.85"/>
+      <circle cx="1100" cy="220" r="1.8" opacity="0.7"/>
+      <circle cx="1600" cy="140" r="2.2" opacity="0.8"/>
+      <circle cx="1760" cy="320" r="1.8" opacity="0.65"/>
+      <circle cx="320" cy="340" r="1.6" opacity="0.6"/>
+      <circle cx="700" cy="280" r="1.6" opacity="0.55"/>
+    </g>
+    <!-- small stars -->
+    <circle cx="120" cy="220" r="1.2" opacity="0.5"/>
+    <circle cx="260" cy="160" r="1" opacity="0.45"/>
+    <circle cx="400" cy="90" r="1.3" opacity="0.55"/>
+    <circle cx="640" cy="140" r="1" opacity="0.4"/>
+    <circle cx="760" cy="210" r="1.2" opacity="0.5"/>
+    <circle cx="980" cy="160" r="1" opacity="0.4"/>
+    <circle cx="1040" cy="80" r="1.3" opacity="0.5"/>
+    <circle cx="1220" cy="130" r="1" opacity="0.45"/>
+    <circle cx="1480" cy="100" r="1.2" opacity="0.5"/>
+    <circle cx="1540" cy="340" r="1" opacity="0.35"/>
+    <circle cx="1680" cy="200" r="1.1" opacity="0.45"/>
+    <circle cx="1840" cy="120" r="1.3" opacity="0.55"/>
+    <circle cx="240" cy="420" r="1" opacity="0.25"/>
+    <circle cx="600" cy="380" r="1" opacity="0.25"/>
+    <circle cx="920" cy="340" r="1" opacity="0.2"/>
+    <circle cx="1260" cy="360" r="1" opacity="0.22"/>
+    <circle cx="1700" cy="420" r="1" opacity="0.2"/>
+  </g>
+  <!-- A few pixel-star crosses -->
+  <g fill="#A5D66A" opacity="0.35">
+    <rect x="468" y="260" width="2" height="8"/>
+    <rect x="465" y="263" width="8" height="2"/>
+    <rect x="1528" y="200" width="2" height="8"/>
+    <rect x="1525" y="203" width="8" height="2"/>
+  </g>
+
+  <!-- Distant hills -->
+  <path d="M0 760 L0 640 C180 620 320 680 500 650 C700 615 860 670 1040 640 C1220 610 1360 660 1540 630 C1700 605 1820 650 1920 630 L1920 1080 L0 1080 Z" fill="url(#hill1)"/>
+  <path d="M0 840 L0 740 C160 725 340 760 520 735 C700 705 860 760 1040 730 C1220 700 1380 750 1560 720 C1720 695 1820 730 1920 710 L1920 1080 L0 1080 Z" fill="url(#hill2)"/>
+
+  <!-- Foreground ground -->
+  <rect x="0" y="860" width="1920" height="220" fill="#121816"/>
+  <rect x="0" y="860" width="1920" height="3" fill="#2A332C" opacity="0.6"/>
+
+  <!-- Main grass block, slightly desaturated for night -->
+  <g transform="translate(960,630) scale(1.45) translate(-128,-134)" filter="url(#shadow)">
+    <polygon points="128,52 216,96 128,140 40,96" fill="url(#grassTop)" stroke="#4F7A2E" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#6A9A42" opacity="0.9">
+      <polygon points="128,62 140,68 128,74 116,68"/>
+      <polygon points="152,74 164,80 152,86 140,80"/>
+      <polygon points="104,74 116,80 104,86 92,80"/>
+      <polygon points="128,86 140,92 128,98 116,92"/>
+      <polygon points="176,86 188,92 176,98 164,92"/>
+      <polygon points="80,86 92,92 80,98 68,92"/>
+      <polygon points="152,98 164,104 152,110 140,104"/>
+      <polygon points="104,98 116,104 104,110 92,104"/>
+      <polygon points="128,110 140,116 128,122 116,116"/>
+    </g>
+    <g fill="#4F7A2E">
+      <polygon points="40,96 52,102 52,110 40,104"/>
+      <polygon points="64,108 76,114 76,122 64,116"/>
+      <polygon points="88,120 100,126 100,134 88,128"/>
+      <polygon points="112,132 124,138 124,146 112,140"/>
+    </g>
+    <g fill="#5E8E35">
+      <polygon points="216,96 204,102 204,110 216,104"/>
+      <polygon points="192,108 180,114 180,122 192,116"/>
+      <polygon points="168,120 156,126 156,134 168,128"/>
+      <polygon points="144,132 132,138 132,146 144,140"/>
+    </g>
+    <polygon points="40,96 128,140 128,216 40,172" fill="url(#dirtLeft)" stroke="#3E2F2A" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#5C4740" opacity="0.85">
+      <rect x="56" y="126" width="10" height="10" transform="skewY(26.565)"/>
+      <rect x="84" y="140" width="10" height="10" transform="skewY(26.565)"/>
+      <rect x="68" y="158" width="12" height="8" transform="skewY(26.565)"/>
+      <rect x="100" y="168" width="10" height="10" transform="skewY(26.565)"/>
+      <rect x="52" y="150" width="8" height="8" transform="skewY(26.565)"/>
+      <rect x="112" y="186" width="8" height="10" transform="skewY(26.565)"/>
+    </g>
+    <g fill="#4A3933" opacity="0.7">
+      <rect x="72" y="136" width="8" height="8" transform="skewY(26.565)"/>
+      <rect x="96" y="154" width="8" height="8" transform="skewY(26.565)"/>
+      <rect x="60" y="174" width="10" height="8" transform="skewY(26.565)"/>
+      <rect x="88" y="182" width="8" height="8" transform="skewY(26.565)"/>
+    </g>
+    <g fill="#6A9A42">
+      <polygon points="40,96 56,104 56,114 40,106"/>
+      <polygon points="72,112 84,118 84,126 72,120"/>
+      <polygon points="100,126 112,132 112,140 100,134"/>
+    </g>
+    <g fill="#4F7A2E">
+      <polygon points="56,104 68,110 68,116 56,110"/>
+      <polygon points="84,118 96,124 96,130 84,124"/>
+      <polygon points="116,134 128,140 128,146 116,140"/>
+    </g>
+    <polygon points="128,140 216,96 216,172 128,216" fill="url(#dirtRight)" stroke="#2E2320" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#4A3933" opacity="0.85">
+      <rect x="140" y="150" width="10" height="10" transform="skewY(-26.565)"/>
+      <rect x="168" y="136" width="10" height="10" transform="skewY(-26.565)"/>
+      <rect x="184" y="126" width="10" height="10" transform="skewY(-26.565)"/>
+      <rect x="156" y="170" width="12" height="8" transform="skewY(-26.565)"/>
+      <rect x="188" y="152" width="8" height="8" transform="skewY(-26.565)"/>
+      <rect x="140" y="188" width="8" height="10" transform="skewY(-26.565)"/>
+    </g>
+    <g fill="#3E2F2A" opacity="0.7">
+      <rect x="152" y="142" width="8" height="8" transform="skewY(-26.565)"/>
+      <rect x="176" y="156" width="8" height="8" transform="skewY(-26.565)"/>
+      <rect x="164" y="184" width="10" height="8" transform="skewY(-26.565)"/>
+    </g>
+    <g fill="#5E8E35">
+      <polygon points="216,96 200,104 200,114 216,106"/>
+      <polygon points="184,112 172,118 172,126 184,120"/>
+      <polygon points="156,126 144,132 144,140 156,134"/>
+    </g>
+    <g fill="#4F7A2E">
+      <polygon points="200,104 188,110 188,116 200,110"/>
+      <polygon points="172,118 160,124 160,130 172,124"/>
+      <polygon points="140,134 128,140 128,146 140,140"/>
+    </g>
+  </g>
+
+  <!-- Small distant blocks -->
+  <g transform="translate(380,730) scale(0.4) translate(-128,-134)" opacity="0.35" filter="url(#shadow)">
+    <polygon points="128,52 216,96 128,140 40,96" fill="url(#grassTop)"/>
+    <polygon points="40,96 128,140 128,216 40,172" fill="url(#dirtLeft)"/>
+    <polygon points="128,140 216,96 216,172 128,216" fill="url(#dirtRight)"/>
+  </g>
+  <g transform="translate(1540,750) scale(0.32) translate(-128,-134)" opacity="0.28" filter="url(#shadow)">
+    <polygon points="128,52 216,96 128,140 40,96" fill="url(#grassTop)"/>
+    <polygon points="40,96 128,140 128,216 40,172" fill="url(#dirtLeft)"/>
+    <polygon points="128,140 216,96 216,172 128,216" fill="url(#dirtRight)"/>
+  </g>
+
+  <!-- Firefly specks -->
+  <g fill="#A5D66A">
+    <circle cx="760" cy="640" r="3" opacity="0.35"/>
+    <circle cx="1180" cy="600" r="2.5" opacity="0.3"/>
+    <circle cx="620" cy="560" r="2" opacity="0.2"/>
+    <circle cx="1300" cy="700" r="2" opacity="0.2"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="'Segoe UI', 'DejaVu Sans', 'Ubuntu', 'Noto Sans', Arial, sans-serif" text-anchor="middle">
+    <text x="960" y="945" font-size="68" font-weight="800" fill="#E8F0E6" fill-opacity="0.95">Mine<tspan fill="#7CB342">OS</tspan></text>
+    <text x="960" y="982" font-size="22" font-weight="500" fill="#A5D66A" fill-opacity="0.85" letter-spacing="1.5">Night Shift. Block f&#xFC;r Block.</text>
+  </g>
+
+  <!-- Vignette -->
+  <radialGradient id="vig" cx="50%" cy="45%" r="75%">
+    <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.65"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

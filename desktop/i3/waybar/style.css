@@ -1,0 +1,188 @@
+/* MineOS Waybar-Style
+ * Pfad: ~/.config/waybar/style.css
+ * Darkmode-first, grüne MineOS-Akzente.
+ */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", "Noto Sans", sans-serif;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #161B18;
+    color: #E8F0E6;
+    border-top: 1px solid #2E3A34;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+tooltip {
+    background: #161B18;
+    color: #E8F0E6;
+    border: 1px solid #7CB342;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #E8F0E6;
+}
+
+#workspaces,
+#mode,
+#window,
+#clock,
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#battery,
+#tray,
+#custom-launcher,
+#custom-power {
+    padding: 0 10px;
+    margin: 4px 2px;
+    color: #E8F0E6;
+    background: transparent;
+}
+
+#custom-launcher {
+    background: #7CB342;
+    color: #0E1210;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 0 14px;
+    margin-left: 6px;
+}
+
+#custom-launcher:hover {
+    background: #A5D66A;
+}
+
+#workspaces {
+    background: transparent;
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    margin: 4px 2px;
+    color: #9AA59A;
+    background: #1D2420;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+#workspaces button:hover {
+    background: #232C27;
+    color: #E8F0E6;
+    border-color: #3A4A3F;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    background: #7CB342;
+    color: #0E1210;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background: #F2B94B;
+    color: #0E1210;
+}
+
+#mode {
+    background: #6AB7FF;
+    color: #0E1210;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#window {
+    color: #9AA59A;
+    padding-left: 12px;
+}
+
+#clock {
+    background: #1D2420;
+    color: #E8F0E6;
+    border-radius: 8px;
+    border-bottom: 2px solid #7CB342;
+    font-weight: bold;
+}
+
+#cpu {
+    color: #A5D66A;
+}
+
+#memory {
+    color: #A5D66A;
+}
+
+#network {
+    color: #A5D66A;
+}
+
+#network.disconnected {
+    color: #9AA59A;
+}
+
+#pulseaudio {
+    color: #A5D66A;
+}
+
+#pulseaudio.muted {
+    color: #9AA59A;
+}
+
+#battery {
+    color: #A5D66A;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #6AB7FF;
+}
+
+#battery.warning:not(.charging) {
+    color: #F2B94B;
+}
+
+#battery.critical:not(.charging) {
+    color: #D96C6C;
+    font-weight: bold;
+}
+
+#tray {
+    background: #1D2420;
+    border-radius: 8px;
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: #F2B94B;
+    border-radius: 6px;
+}
+
+#custom-power {
+    background: #1D2420;
+    color: #F2B94B;
+    border-radius: 8px;
+    padding: 0 12px;
+    margin-right: 6px;
+    font-weight: bold;
+}
+
+#custom-power:hover {
+    background: #8D6E63;
+    color: #E8F0E6;
+}

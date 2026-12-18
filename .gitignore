@@ -1,0 +1,25 @@
+# Build-Artefakte
+build/config/includes.chroot/
+build/config/packages.chroot/*.deb
+build/staged-manifest.txt
+build/binary/
+build/binary_tmp/
+build/chroot/
+build/chroot_tmp/
+build/*.iso
+build/*.iso.sha256
+build/*.iso.zsync
+build/*.packages
+
+# ISO-Quellen (groß, nicht versionieren)
+iso/
+*.iso
+*.crdownload
+
+# Temp / Editor
+*.swp
+*~
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

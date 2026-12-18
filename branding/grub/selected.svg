@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="MineOS GRUB selected indicator">
+  <defs>
+    <linearGradient id="grassTop" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#9CCC65"/>
+      <stop offset="100%" stop-color="#7CB342"/>
+    </linearGradient>
+    <linearGradient id="dirtLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </linearGradient>
+    <linearGradient id="dirtRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(24,24) scale(0.18) translate(-128,-134)">
+    <polygon points="128,52 216,96 128,140 40,96" fill="url(#grassTop)" stroke="#558B2F" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="40,96 128,140 128,216 40,172" fill="url(#dirtLeft)" stroke="#4E342E" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="128,140 216,96 216,172 128,216" fill="url(#dirtRight)" stroke="#3E2723" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="128,70 156,84 128,98 100,84" fill="#A5D66A" opacity="0.8"/>
+  </g>
+</svg>

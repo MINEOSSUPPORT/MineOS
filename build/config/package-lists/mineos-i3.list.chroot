@@ -1,0 +1,19 @@
+# i3 (X11)
+i3
+rofi
+polybar
+picom
+feh
+scrot
+xfce4-terminal
+thunar
+i3status
+pulseaudio-utils
+brightnessctl
+lm-sensors
+
+# Sway (Wayland, i3-kompatibel) + Waybar
+sway
+waybar
+mako-notifier
+foot

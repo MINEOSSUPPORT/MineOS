@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# mineos-theme – Hell/Dunkel-Umschalter für MineOS (KDE, GTK, Qt, GLib).
+# Usage: mineos-theme {dark|light|toggle|status}
+set -u
+
+VERSION="1.0.0"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+MINEOS_DIR="$CONFIG_DIR/mineos"
+THEME_FILE="$MINEOS_DIR/theme"
+RICE="/usr/share/mineos/kde/scripts/apply-kde-rice.sh"
+
+log() { printf '[mineos-theme] %s\n' "$*"; }
+have() { command -v "$1" >/dev/null 2>&1; }
+mkdir -p "$MINEOS_DIR" 2>/dev/null || true
+
+current() {
+    if [ -f "$THEME_FILE" ]; then
+        tr -d '[:space:]' < "$THEME_FILE" | tr '[:upper:]' '[:lower:]'
+    else
+        printf 'dark'
+    fi
+}
+
+apply_configs() {
+    local mode="$1"
+    local scheme="MineOS"
+    local gtk_theme="Adwaita-dark"
+    local prefer="true"
+    local gsettings_scheme="prefer-dark"
+    local inverse="light"
+    if [ "$mode" = "light" ]; then
+        scheme="MineOS-Light"
+        gtk_theme="Adwaita"
+        prefer="false"
+        gsettings_scheme="prefer-light"
+        inverse="dark"
+    fi
+
+    # Zentrale Markerdatei (von allen Apps gelesen).
+    printf '%s\n' "$mode" > "$THEME_FILE" 2>/dev/null || true
+    printf '%s\n' "$mode" > "$CONFIG_DIR/mineos/theme" 2>/dev/null || true
+
+    # GTK 3 + 4.
+    for gtkdir in gtk-3.0 gtk-4.0; do
+        mkdir -p "$CONFIG_DIR/$gtkdir" 2>/dev/null || true
+        {
+            printf '[Settings]\n'
+            printf 'gtk-theme-name=%s\n' "$gtk_theme"
+            printf 'gtk-application-prefer-dark-theme=%s\n' "$prefer"
+            printf 'gtk-font-name=Inter 10\n'
+            printf 'gtk-icon-theme-name=Papirus\n'
+        } > "$CONFIG_DIR/$gtkdir/settings.ini" 2>/dev/null || true
+    done
+
+    # Qt5/Qt6 Palette.
+    for tool in qt5ct qt6ct; do
+        {
+            printf '[Appearance]\nstyle=Fusion\n'
+            printf 'palette=MineOS-%s\n' "$([ "$mode" = "dark" ] && printf 'Dark' || printf 'Light')"
+            printf 'use_custom_palette=true\n'
+        } > "$CONFIG_DIR/$tool.conf" 2>/dev/null || true
+    done
+
+    # GLib/gsettings.
+    if have gsettings; then
+        gsettings set org.gnome.desktop.interface color-scheme "$gsettings_scheme" >/dev/null 2>&1 || true
+        gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme" >/dev/null 2>&1 || true
+    fi
+
+    # Plasma-Farbschema direkt setzen (falls verfügbar).
+    if have plasma-apply-colorscheme; then
+        plasma-apply-colorscheme "$scheme" >/dev/null 2>&1 || true
+    fi
+    for KC in kwriteconfig5 kwriteconfig6; do
+        if have "$KC"; then
+            "$KC" --file kdeglobals --group General --key ColorScheme "$scheme" >/dev/null 2>&1 || true
+        fi
+    done
+
+    # Rice-Skript mit passendem Modus aufrufen (idempotent, toleriert Fehler).
+    if [ -x "$RICE" ]; then
+        MINEOS_THEME="$mode" "$RICE" >/dev/null 2>&1 || true
+    else
+        log "Hinweis: $RICE nicht gefunden – Plasma wurde direkt konfiguriert"
+    fi
+
+    log "Modus='$mode', inverses Schema='$inverse' aktiv."
+    printf 'Aktives Theme: %s (inverse Auswahl: %s)\n' "$mode" "$inverse"
+}
+
+case "${1:-status}" in
+    dark)   apply_configs dark ;;
+    light)  apply_configs light ;;
+    toggle)
+        mode="$(current)"
+        if [ "$mode" = "light" ]; then apply_configs dark; else apply_configs light; fi
+        ;;
+    status)
+        printf 'Aktives Theme: %s\n' "$(current)"
+        printf 'Marker: %s\n' "$THEME_FILE"
+        ;;
+    --version|-V|-v) printf 'mineos-theme %s\n' "$VERSION" ;;
+    --help|-h)
+        printf 'Usage: mineos-theme {dark|light|toggle|status}\n'
+        ;;
+    *)
+        printf '[mineos-theme] FEHLER: Unbekannter Befehl: %s\n' "$1" >&2
+        printf 'Usage: mineos-theme {dark|light|toggle|status}\n' >&2
+        exit 2
+        ;;
+esac
+exit 0

@@ -1,0 +1,50 @@
+#!/bin/sh
+# Läuft am Ende der chroot-Phase im Zielsystem.
+set -e
+
+echo "[mineos] Finalisiere MineOS ..."
+
+# GRUB-Theme steht in /etc/default/grub.d/60_mineos.cfg (gestagt).
+if command -v update-grub >/dev/null 2>&1; then
+    update-grub >/dev/null 2>&1 || true
+fi
+
+# Plymouth-Theme aktivieren (initramfs wird dabei neu gebaut).
+if command -v plymouth-set-default-theme >/dev/null 2>&1 \
+   && [ -d /usr/share/plymouth/themes/mineos ]; then
+    plymouth-set-default-theme -R mineos >/dev/null 2>&1 || true
+fi
+
+# SDDM-Konfiguration liegt unter /etc/sddm.conf.d/10-mineos.conf.
+mkdir -p /etc/sddm.conf.d /etc/skel/.config/mineos
+
+# Standard-Session und -Theme im Skelett (gilt für neue User).
+[ -f /etc/skel/.config/mineos/session ] || printf 'kde\n' > /etc/skel/.config/mineos/session
+[ -f /etc/skel/.config/mineos/theme ]   || printf 'dark\n' > /etc/skel/.config/mineos/theme
+
+# Sichtbarkeit / Rechte der eigenen Tools sicherstellen.
+find /usr/bin -maxdepth 1 -type f -name 'mineos-*' -exec chmod 0755 {} + 2>/dev/null || true
+find /usr/share/applications -maxdepth 1 -type f -name 'mineos*.desktop' -exec chmod 0644 {} + 2>/dev/null || true
+
+# Erstlauf-Marker: Welcome zeigt sich genau einmal pro User.
+touch /etc/skel/.config/mineos/welcome-pending
+
+# i3/Sway-Configs aus /usr/share/mineos in das Home legen (nur als Vorlage).
+mkdir -p /etc/skel/.config/i3 /etc/skel/.config/sway /etc/skel/.config/rofi \
+         /etc/skel/.config/polybar /etc/skel/.config/waybar
+I3SRC="/usr/share/mineos/desktops/i3"
+if [ -d "$I3SRC" ]; then
+    mkdir -p /etc/skel/.config/i3/scripts /etc/skel/.config/i3status
+    [ -f "$I3SRC/config" ] && cp "$I3SRC/config" /etc/skel/.config/i3/config
+    cp -a "$I3SRC/scripts/."       /etc/skel/.config/i3/scripts/ 2>/dev/null || true
+    cp -a "$I3SRC/rofi/."          /etc/skel/.config/rofi/ 2>/dev/null || true
+    cp -a "$I3SRC/polybar/."       /etc/skel/.config/polybar/ 2>/dev/null || true
+    cp -a "$I3SRC/waybar/."        /etc/skel/.config/waybar/ 2>/dev/null || true
+    cp -a "$I3SRC/i3status/."      /etc/skel/.config/i3status/ 2>/dev/null || true
+    chmod +x /etc/skel/.config/i3/scripts/* 2>/dev/null || true
+fi
+if [ -f /usr/share/mineos/desktops/sway/config ]; then
+    cp /usr/share/mineos/desktops/sway/config /etc/skel/.config/sway/config
+fi
+
+echo "[mineos] Finalisierung abgeschlossen."

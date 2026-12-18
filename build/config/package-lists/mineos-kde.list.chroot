@@ -1,0 +1,11 @@
+# KDE Plasma (Default-Session)
+kde-plasma-desktop
+sddm
+plasma-nm
+plasma-discover
+konsole
+dolphin
+kate
+ark
+gwenview
+breeze

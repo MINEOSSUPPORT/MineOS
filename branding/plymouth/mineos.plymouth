@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MineOS Grass Block
+Description=Dark Plymouth boot splash for MineOS 0.1 "Grass Block"
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mineos
+ScriptFile=/usr/share/plymouth/themes/mineos/mineos.script

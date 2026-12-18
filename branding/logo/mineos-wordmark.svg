@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="120" viewBox="0 0 420 120" role="img" aria-label="MineOS wordmark">
+  <defs>
+    <linearGradient id="textGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8F0E6"/>
+      <stop offset="100%" stop-color="#A5D66A"/>
+    </linearGradient>
+  </defs>
+  <!-- Wordmark rendered as text with robust font fallback; also outlined via stroke for clarity -->
+  <g font-family="'Segoe UI', 'DejaVu Sans', 'Ubuntu', 'Noto Sans', Arial, sans-serif" font-weight="800" font-size="84" letter-spacing="1">
+    <text x="6" y="82" fill="#0E1210" opacity="0.35" transform="translate(2,3)">Mine<tspan fill="#0E1210">OS</tspan></text>
+    <text x="6" y="82" fill="url(#textGrad)">Mine<tspan fill="#7CB342">OS</tspan></text>
+  </g>
+  <!-- Small tagline underline accent -->
+  <rect x="8" y="96" width="164" height="5" rx="2.5" fill="#7CB342"/>
+  <rect x="176" y="96" width="56" height="5" rx="2.5" fill="#5D4037"/>
+</svg>

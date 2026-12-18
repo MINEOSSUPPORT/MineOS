@@ -1,0 +1,73 @@
+# MineOS Plymouth script theme - "Grass Block"
+# Palette: bg #0E1210, grass #7CB342, grass-light #9CCC65,
+#          dirt #8D6E63, accent #A5D66A, text #E8F0E6
+# Requires PNGs rendered by ../render-assets.sh:
+#   mineos-background.png, mineos-logo.png, mineos-block.png
+
+# Background
+Window.SetBackgroundTopColor(0.055, 0.071, 0.063);   # #0E1210
+Window.SetBackgroundBottomColor(0.114, 0.145, 0.125); # #1D2420
+
+background_image = Image("mineos-background.png");
+background_image.Draw();
+
+logo_image = Image("mineos-logo.png");
+block_image = Image("mineos-block.png");
+
+logo_sprite = Sprite(logo_image);
+block_sprite = Sprite(block_image);
+
+logo_x = (Window.GetWidth() - logo_image.GetWidth()) / 2;
+logo_y = Window.GetHeight() * 0.30;
+logo_sprite.SetX(logo_x);
+logo_sprite.SetY(logo_y);
+logo_sprite.SetZ(1);
+
+block_x = (Window.GetWidth() - block_image.GetWidth()) / 2;
+block_y = logo_y + logo_image.GetHeight() + 40;
+block_sprite.SetX(block_x);
+block_sprite.SetY(block_y);
+block_sprite.SetZ(1);
+
+# Rotation angle for the idle block animation
+angle = 0;
+
+fun RefreshCallback() {
+    if (Plymouth.GetMode() == "suspend" || Plymouth.GetMode() == "resume") {
+        return;
+    }
+
+    angle = angle + 0.02;
+    if (angle > 6.28318530718) {
+        angle = 0;
+    }
+
+    # Gentle floating motion (sin table for script compatibility)
+    sine_table = [0.0, 0.259, 0.5, 0.707, 0.866, 1.0, 0.866, 0.707, 0.5, 0.259,
+                  0.0, -0.259, -0.5, -0.707, -0.866, -1.0, -0.866, -0.707,
+                  -0.5, -0.259];
+    index = int(angle * 3.18309886184) % 20;
+    float_offset = sine_table[index] * 10;
+    block_sprite.SetY(block_y + float_offset);
+}
+
+fun ProgressCallback() {
+    # Pulse the block horizontally with progress (subtle)
+    p = Plymouth.GetProgressValue();
+    offset = p * 24;
+    block_sprite.SetX(block_x + offset);
+}
+
+fun MessageCallback() {
+    # Keep branding calm: no text messages drawn over the block.
+}
+
+fun OnShow() {
+    logo_sprite.SetOpacity(1.0);
+    block_sprite.SetOpacity(1.0);
+}
+
+fun OnHide() {
+    logo_sprite.SetOpacity(0.0);
+    block_sprite.SetOpacity(0.0);
+}

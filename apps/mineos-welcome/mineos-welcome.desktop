@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=MineOS Willkommen
+Name[de]=MineOS Willkommen
+Comment=Begrüßung und Erste Schritte für MineOS
+Comment[de]=Begrüßung und Erste Schritte für MineOS
+Exec=mineos-welcome
+Icon=mineos
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
+NoDisplay=false

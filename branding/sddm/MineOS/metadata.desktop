@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=QmlTheme
+Name=MineOS
+Comment=Dark Grass-Block SDDM theme for MineOS 0.1
+X-Qt-Contexts=true

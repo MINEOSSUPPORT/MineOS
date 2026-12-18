@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MineOS 0.1 – Rice-Vorschau</title>
+<style>
+  :root {
+    --bg:#0E1210; --panel:#161B18; --surface:#1D2420; --surface2:#252E28;
+    --text:#E8F0E6; --muted:#9BA89A; --grass:#7CB342; --grass2:#A5D66A;
+    --dirt:#8D6E63; --warn:#F2B94B; --sky:#6AB7FF; --border:#2F3A32;
+    --shadow:0 18px 50px rgba(0,0,0,.45); --radius:14px;
+  }
+  html.light {
+    --bg:#F2F5F0; --panel:#FFFFFF; --surface:#E8EDE6; --surface2:#DDE5DA;
+    --text:#172016; --muted:#5D6B5A; --border:#C4D0C0; --shadow:0 18px 40px rgba(30,50,25,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:"Inter","Segoe UI",system-ui,sans-serif;line-height:1.5}
+  a{color:var(--grass2)}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:18px}
+  .brand img{width:150px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+  .brand h1{font-size:30px;margin:0;letter-spacing:-.5px}
+  .brand p{margin:4px 0 0;color:var(--muted)}
+  .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--grass);
+         color:#0E1210;font-size:12px;font-weight:700;letter-spacing:.4px}
+  .btn{background:var(--surface);color:var(--text);border:1px solid var(--border);
+       border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px}
+  .btn:hover{border-color:var(--grass)}
+  .btn.primary{background:var(--grass);color:#0E1210;font-weight:700;border-color:var(--grass)}
+  .tabs{display:flex;gap:8px;margin:30px 0 18px;flex-wrap:wrap}
+  .tab{padding:10px 18px;border-radius:10px;border:1px solid var(--border);background:var(--panel);
+       cursor:pointer;color:var(--muted);font-weight:600}
+  .tab.active{background:var(--grass);color:#0E1210;border-color:var(--grass)}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+        padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+  .card h2{margin:0 0 6px;font-size:20px}
+  .card h3{margin:22px 0 10px;font-size:15px;color:var(--grass2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .swatch{height:54px;border-radius:10px;border:1px solid var(--border)}
+  .swatch small{display:block;padding:8px 10px;color:var(--text);font-size:12px;
+                text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .wall{width:100%;border-radius:10px;border:1px solid var(--border);display:block}
+  .mock{position:relative;height:430px;border-radius:12px;overflow:hidden;border:1px solid var(--border);
+        background:var(--bg);box-shadow:inset 0 0 90px rgba(0,0,0,.5)}
+  .mock img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+  .panelbar{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(22,27,24,.88);
+            backdrop-filter:blur(14px);display:flex;align-items:center;gap:14px;padding:0 14px;
+            border-top:1px solid rgba(165,214,106,.25);font-size:13px}
+  .panelbar .dot{width:9px;height:9px;border-radius:3px;background:var(--grass2)}
+  .win{position:absolute;background:rgba(29,36,32,.96);border:1px solid var(--border);
+       border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+  .win .title{background:var(--surface2);padding:8px 12px;font-size:12px;color:var(--muted);
+              display:flex;gap:8px;align-items:center}
+  .win .title i{width:10px;height:10px;border-radius:50%;background:var(--warn);display:inline-block}
+  .win .body{padding:14px;font-size:13px;color:var(--muted)}
+  .win.a{left:7%;top:11%;width:44%;height:52%}
+  .win.b{right:7%;top:20%;width:34%;height:36%}
+  .bar{position:absolute;left:12px;right:12px;bottom:12px;height:34px;background:rgba(22,27,24,.95);
+       border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;
+       justify-content:space-between;padding:0 14px;font-size:12px}
+  .bar .ws{display:flex;gap:8px}
+  .bar .ws span{padding:3px 9px;border-radius:6px;background:var(--surface2)}
+  .bar .ws span.on{background:var(--grass);color:#0E1210;font-weight:700}
+  .term{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12px;color:var(--muted);white-space:pre-line}
+  .term b{color:var(--grass2)}
+  .grub{position:relative;height:380px;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+  .grub img{width:100%;height:100%;object-fit:cover}
+  .grub .menu{position:absolute;left:8%;top:22%;width:60%}
+  .grub .entry{padding:10px 16px;margin:6px 0;border-radius:8px;color:#E8F0E6;font-size:16px}
+  .grub .entry.sel{background:rgba(124,179,66,.28);border-left:4px solid var(--grass2)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+  th{color:var(--grass2);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+  code{background:var(--surface2);padding:2px 6px;border-radius:5px;font-size:12px}
+  .note{color:var(--muted);font-size:13px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="../branding/logo/mineos-logo.svg" alt="MineOS Logo">
+      <div>
+        <div><span class="badge">v0.1.0</span></div>
+        <h1>MineOS <span style="color:var(--grass2)">Grass Block</span></h1>
+        <p>Baue dein Desktop. Block für Block.</p>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="themeBtn">☀ / 🌙 Theme wechseln</button>
+      <button class="btn primary" onclick="window.print()">Vorschau drucken</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-t="kde">KDE Rice</button>
+    <button class="tab" data-t="i3">i3 / Sway Rice</button>
+    <button class="tab" data-t="boot">Boot &amp; Welcome</button>
+    <button class="tab" data-t="assets">Assets &amp; Gaming</button>
+  </div>
+
+  <!-- KDE -->
+  <section class="panel active" id="kde">
+    <div class="card">
+      <h2>Plasma Desktop – Dark by default</h2>
+      <p class="note">Die Vorschau nutzt die echten SVG-Wallpapers aus <code>branding/wallpapers/</code>.</p>
+      <div class="mock">
+        <img class="bg" src="../branding/wallpapers/grass-fields.svg" alt="Grass Fields Wallpaper">
+        <div class="win a">
+          <div class="title"><i></i> Willkommen bei MineOS</div>
+          <div class="body">
+            <strong style="color:var(--text)">Baue dein Desktop. Block für Block.</strong><br><br>
+            → Einrichtung starten<br>
+            → Desktop wechseln<br>
+            → Hell / Dunkel<br>
+            → System aktualisieren<br>
+            → Hilfe &amp; Dokumentation
+          </div>
+        </div>
+        <div class="win b">
+          <div class="title"><i></i> Konsole</div>
+          <div class="body term"><b>mineos@grassblock:~$</b> mineos-switch status
+Session: kde
+Theme: dark
+<b>mineos@grassblock:~$</b> mineos-theme toggle
+Theme: light → dark</div>
+        </div>
+        <div class="panelbar">
+          <span class="dot"></span> ▦ Anwendungen <span style="opacity:.5">|</span>
+          🌐 Firefox <span style="opacity:.5">|</span> ⛏ Prism <span style="opacity:.5">|</span>
+          ▣ OneClient <span style="margin-left:auto">🔊 ⌨ 18:42 · 18.12.2026</span>
+        </div>
+      </div>
+      <h3>Farbpalette</h3>
+      <div class="grid">
+        <div class="swatch" style="background:#0E1210"><small>#0E1210 · Hintergrund</small></div>
+        <div class="swatch" style="background:#161B18"><small>#161B18 · Panel</small></div>
+        <div class="swatch" style="background:#1D2420"><small>#1D2420 · Surface</small></div>
+        <div class="swatch" style="background:#7CB342"><small>#7CB342 · Grass</small></div>
+        <div class="swatch" style="background:#A5D66A"><small>#A5D66A · Akzent</small></div>
+        <div class="swatch" style="background:#8D6E63"><small>#8D6E63 · Dirt</small></div>
+      </div>
+      <h3>Was automatisch passiert</h3>
+      <table>
+        <tr><th>Skript</th><th>Wirkung</th></tr>
+        <tr><td><code>mineos-apply-kde</code></td><td>Darkmode in Plasma, GTK, Qt und gsettings setzen</td></tr>
+        <tr><td><code>mineos-theme toggle</code></td><td>Grass-Dark ↔ Light umschalten</td></tr>
+        <tr><td><code>mineos-welcome</code></td><td>Einmalig beim ersten Login starten</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- i3 -->
+  <section class="panel" id="i3">
+    <div class="card">
+      <h2>i3 (X11) + Sway (Wayland)</h2>
+      <p class="note">Rofi als Launcher, Polybar unter X11, Waybar unter Sway. Gleiche Grass-Palette.</p>
+      <div class="mock">
+        <img class="bg" src="../branding/wallpapers/block-grid.svg" alt="Block Grid Wallpaper">
+        <div class="win a" style="left:18%;top:14%;width:40%;height:48%">
+          <div class="title"><i></i> i3 · Terminal</div>
+          <div class="body term"><b>▓ MineOS i3</b>
+Mod+Enter  Terminal
+Mod+D      Rofi Launcher
+Mod+Q      Powermenu
+Mod+1..10  Workspace
+Mod+Shift+P Polybar</div>
+        </div>
+        <div class="bar">
+          <div class="ws"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>▣</span></div>
+          <span>🌿 MineOS · CPU 12% · MEM 2.1G · 🔊 42% · 18:42</span>
+        </div>
+      </div>
+      <h3>Keybindings</h3>
+      <table>
+        <tr><th>Taste</th><th>Aktion</th><th>Taste</th><th>Aktion</th></tr>
+        <tr><td><code>Mod+Enter</code></td><td>Terminal</td><td><code>Mod+D</code></td><td>Rofi</td></tr>
+        <tr><td><code>Mod+Q</code></td><td>Powermenu</td><td><code>Mod+P</code></td><td>Screenshot</td></tr>
+        <tr><td><code>Mod+j/k/l/;</code></td><td>Fokus</td><td><code>Mod+Shift+j/k/l/;</code></td><td>Fenster verschieben</td></tr>
+        <tr><td><code>Mod+Shift+E</code></td><td>Exit-Dialog</td><td><code>Mod+Shift+C</code></td><td>i3 neu laden</td></tr>
+      </table>
+      <h3>Sway / Waybar</h3>
+      <p class="note">Die Waybar-Config unter <code>desktop/i3/waybar/</code> wird für den Sway-Zwilling
+      verwendet. Unter reinem X11:i3 läuft Polybar. <code>mineos-switch sway</code> übernimmt den Wechsel.</p>
+    </div>
+  </section>
+
+  <!-- Boot -->
+  <section class="panel" id="boot">
+    <div class="card">
+      <h2>GRUB &amp; Limine – gleicher Look</h2>
+      <div class="grub">
+        <img src="../branding/grub/background.svg" alt="GRUB Hintergrund">
+        <div class="menu">
+          <div class="entry sel">▣ MineOS (KDE)</div>
+          <div class="entry">▣ MineOS (i3)</div>
+          <div class="entry">▣ MineOS (Sway)</div>
+          <div class="entry">▣ Erweiterte Optionen</div>
+          <div class="entry">↻ Neustart</div>
+        </div>
+      </div>
+      <h3>Boot-Kette</h3>
+      <table>
+        <tr><th>Phase</th><th>Element</th></tr>
+        <tr><td>Firmware → Bootloader</td><td>GRUB2 (Default) oder Limine (<code>install-limine.sh</code>)</td></tr>
+        <tr><td>Boot-Splash</td><td>Plymouth <code>mineos</code> mit Grass-Block</td></tr>
+        <tr><td>Login</td><td>SDDM-Theme <code>MineOS</code> mit Logo &amp; Uhr</td></tr>
+        <tr><td>Desktop</td><td>Welcome-Fenster genau einmal → dann Rice</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Assets -->
+  <section class="panel" id="assets">
+    <div class="card">
+      <h2>Branding &amp; Gaming</h2>
+      <div class="grid">
+        <div><img class="wall" src="../branding/logo/mineos-icon.svg" alt="Icon"></div>
+        <div><img class="wall" src="../branding/logo/mineos-wordmark.svg" alt="Wordmark"></div>
+      </div>
+      <h3>Wallpapers</h3>
+      <div class="grid">
+        <img class="wall" src="../branding/wallpapers/grass-fields.svg" alt="Grass Fields">
+        <img class="wall" src="../branding/wallpapers/block-grid.svg" alt="Block Grid">
+        <img class="wall" src="../branding/wallpapers/night-blocks.svg" alt="Night Blocks">
+      </div>
+      <h3>Minecraft-Launcher</h3>
+      <table>
+        <tr><th>Launcher</th><th>Quelle</th><th>Java</th></tr>
+        <tr><td>OneClient</td><td>Offizielles .deb (Polyfrost Releases)</td><td>21 / 17</td></tr>
+        <tr><td>Prism Launcher</td><td><code>trixie-backports</code> (contrib)</td><td>21 / 17</td></tr>
+      </table>
+      <p class="note">Details: <code>docs/MINECRAFT.md</code></p>
+    </div>
+  </section>
+
+  <footer>MineOS 0.1.0 „Grass Block" · Vorschau – das echte ISO wird mit <code>build/build.sh</code> gebaut.</footer>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.t).classList.add('active');
+    });
+  });
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    document.documentElement.classList.toggle('light');
+  });
+</script>
+</body>
+</html>

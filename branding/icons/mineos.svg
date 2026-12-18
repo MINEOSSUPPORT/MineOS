@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="MineOS application icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D2420"/>
+      <stop offset="100%" stop-color="#0E1210"/>
+    </linearGradient>
+    <linearGradient id="grassTop" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#9CCC65"/>
+      <stop offset="100%" stop-color="#7CB342"/>
+    </linearGradient>
+    <linearGradient id="dirtLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </linearGradient>
+    <linearGradient id="dirtRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="50" fill="none" stroke="#A5D66A" stroke-opacity="0.18" stroke-width="2"/>
+  <g transform="scale(0.92) translate(10,12)" filter="url(#sh)">
+    <polygon points="128,52 216,96 128,140 40,96" fill="url(#grassTop)" stroke="#558B2F" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#7CB342" opacity="0.9">
+      <polygon points="128,62 140,68 128,74 116,68"/>
+      <polygon points="152,74 164,80 152,86 140,80"/>
+      <polygon points="104,74 116,80 104,86 92,80"/>
+      <polygon points="128,86 140,92 128,98 116,92"/>
+      <polygon points="176,86 188,92 176,98 164,92"/>
+      <polygon points="80,86 92,92 80,98 68,92"/>
+      <polygon points="152,98 164,104 152,110 140,104"/>
+      <polygon points="104,98 116,104 104,110 92,104"/>
+      <polygon points="128,110 140,116 128,122 116,116"/>
+    </g>
+    <g fill="#558B2F">
+      <polygon points="40,96 52,102 52,110 40,104"/>
+      <polygon points="64,108 76,114 76,122 64,116"/>
+      <polygon points="88,120 100,126 100,134 88,128"/>
+      <polygon points="112,132 124,138 124,146 112,140"/>
+    </g>
+    <g fill="#689F38">
+      <polygon points="216,96 204,102 204,110 216,104"/>
+      <polygon points="192,108 180,114 180,122 192,116"/>
+      <polygon points="168,120 156,126 156,134 168,128"/>
+      <polygon points="144,132 132,138 132,146 144,140"/>
+    </g>
+    <polygon points="40,96 128,140 128,216 40,172" fill="url(#dirtLeft)" stroke="#4E342E" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#6D4C41" opacity="0.85">
+      <rect x="56" y="126" width="10" height="10" transform="skewY(26.565)"/>
+      <rect x="84" y="140" width="10" height="10" transform="skewY(26.565)"/>
+      <rect x="68" y="158" width="12" height="8" transform="skewY(26.565)"/>
+      <rect x="100" y="168" width="10" height="10" transform="skewY(26.565)"/>
+      <rect x="52" y="150" width="8" height="8" transform="skewY(26.565)"/>
+      <rect x="112" y="186" width="8" height="10" transform="skewY(26.565)"/>
+    </g>
+    <g fill="#5D4037" opacity="0.7">
+      <rect x="72" y="136" width="8" height="8" transform="skewY(26.565)"/>
+      <rect x="96" y="154" width="8" height="8" transform="skewY(26.565)"/>
+      <rect x="60" y="174" width="10" height="8" transform="skewY(26.565)"/>
+      <rect x="88" y="182" width="8" height="8" transform="skewY(26.565)"/>
+    </g>
+    <g fill="#7CB342">
+      <polygon points="40,96 56,104 56,114 40,106"/>
+      <polygon points="72,112 84,118 84,126 72,120"/>
+      <polygon points="100,126 112,132 112,140 100,134"/>
+    </g>
+    <g fill="#558B2F">
+      <polygon points="56,104 68,110 68,116 56,110"/>
+      <polygon points="84,118 96,124 96,130 84,124"/>
+      <polygon points="116,134 128,140 128,146 116,140"/>
+    </g>
+    <polygon points="128,140 216,96 216,172 128,216" fill="url(#dirtRight)" stroke="#3E2723" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#5D4037" opacity="0.85">
+      <rect x="140" y="150" width="10" height="10" transform="skewY(-26.565)"/>
+      <rect x="168" y="136" width="10" height="10" transform="skewY(-26.565)"/>
+      <rect x="184" y="126" width="10" height="10" transform="skewY(-26.565)"/>
+      <rect x="156" y="170" width="12" height="8" transform="skewY(-26.565)"/>
+      <rect x="188" y="152" width="8" height="8" transform="skewY(-26.565)"/>
+      <rect x="140" y="188" width="8" height="10" transform="skewY(-26.565)"/>
+    </g>
+    <g fill="#4E342E" opacity="0.7">
+      <rect x="152" y="142" width="8" height="8" transform="skewY(-26.565)"/>
+      <rect x="176" y="156" width="8" height="8" transform="skewY(-26.565)"/>
+      <rect x="164" y="184" width="10" height="8" transform="skewY(-26.565)"/>
+    </g>
+    <g fill="#689F38">
+      <polygon points="216,96 200,104 200,114 216,106"/>
+      <polygon points="184,112 172,118 172,126 184,120"/>
+      <polygon points="156,126 144,132 144,140 156,134"/>
+    </g>
+    <g fill="#558B2F">
+      <polygon points="200,104 188,110 188,116 200,110"/>
+      <polygon points="172,118 160,124 160,130 172,124"/>
+      <polygon points="140,134 128,140 128,146 140,140"/>
+    </g>
+  </g>
+</svg>

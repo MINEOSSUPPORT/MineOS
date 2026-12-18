@@ -1,0 +1,4 @@
+#!/bin/sh
+# Alias für lb clean.
+set -e
+exec lb clean "$@"
